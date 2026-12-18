@@ -1,10 +1,17 @@
-// ضع إعدادات Web App من Firebase Console هنا.
-// لا تضع مفاتيح Service Account أو أسرار الخادم في هذا الملف.
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
 export const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_FIREBASE_APP_ID"
+  apiKey: "AIzaSyBnYI9iluWUmeEuOTMQaREXFlNVBEh2rBA",
+  authDomain: "sabili-be55a.firebaseapp.com",
+  projectId: "sabili-be55a",
+  storageBucket: "sabili-be55a.firebasestorage.app",
+  messagingSenderId: "362512357368",
+  appId: "1:362512357368:web:831394594add5cd53f280d",
+  measurementId: "G-4BY2N9Y9T8"
 };
+
+const app = initializeApp(firebaseConfig);
+export const auth = getAuth(app);
+export const db = getFirestore(app);
