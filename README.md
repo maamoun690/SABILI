@@ -1,6 +1,6 @@
 # سبيلي | SABILI
 
-Responsive partner challenge web app built with HTML, CSS, JavaScript and Firebase. Hosted on GitHub Pages.
+Responsive partner Quran challenge web app built with HTML, CSS, JavaScript and Firebase. Hosted on GitHub Pages.
 
 ## Features
 - Arabic RTL by default, English LTR toggle
