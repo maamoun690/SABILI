@@ -3,107 +3,120 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#123f35">
-  <meta name="description" content="سبيلي - رفيقك في طريق الخير">
-  <title>سبيلي | SABILI</title>
+  <meta name="theme-color" content="#0b2a22">
+  <meta name="description" content="Ø³Ø¨ÙŠÙ„ÙŠ - Ø­Ø§Ø³Ø¨Ø© Ø§Ù„Ø®ØªÙ…Ø© ÙˆØ§Ù„Ù…Ø¬Ù…ÙˆØ¹Ø§Øª">
+  <title>Ø³Ø¨ÙŠÙ„ÙŠ | Ø±ÙÙŠÙ‚Ùƒ ÙÙŠ Ø·Ø±ÙŠÙ‚ Ø§Ù„Ø®ÙŠØ±</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark"></span><span><b data-i18n="brand">سبيلي</b><small>SABILI</small></span></a>
-    <nav class="desktop-nav">
-      <a href="#dashboard" data-i18n="navHome">الرئيسية</a>
-      <a href="#challenge" data-i18n="navChallenge">التحدّي</a>
-      <a href="#other" data-i18n="navOther">تحدّيات أخرى</a>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <header class="topbar" id="top">
+    <a class="brand" href="#top"><span class="brand-mark">Ø³</span><span class="brand-text"><b>Ø³Ø¨ÙŠÙ„ÙŠ</b><small>SABILI</small></span></a>
+    <nav class="nav">
+      <a href="#calc" data-k="navCalc"></a><a href="#options" data-k="navOpt"></a><a href="#groups" data-k="navGroups"></a>
     </nav>
+    <div class="plan-pill" id="planPill" title="Plan"></div>
     <div class="top-actions">
-      <button class="icon-btn" id="langBtn" aria-label="Change language">EN</button>
-      <button class="icon-btn" id="themeBtn" aria-label="Theme">☼</button>
-      <button class="avatar" id="profileBtn" title="الحساب"></button>
+      <button class="icon-btn" id="langBtn" aria-label="Language">EN</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Theme">â—</button>
+      <div class="account" id="account"></div>
     </div>
   </header>
 
   <main class="shell">
-    <section class="hero" id="dashboard">
+    <section class="hero">
       <div class="hero-copy">
-        <span class="eyebrow" data-i18n="eyebrow">رحلة صغيرة، أثر كبير</span>
-        <h1 data-i18n="heroTitle">الخير أجمل <em>رفقة الأصدقاء.</em></h1>
-        <p data-i18n="heroText">اجعلوا للخير موعداً يومياً، نسأل الله الثبات .</p>
-        <a class="btn btn-light" href="#challenge" data-i18n="start">ابدأ رحلتك</a>
+        <span class="eyebrow" data-k="eyebrow"></span>
+        <h1 data-k="heroTitle"></h1>
+        <p data-k="heroText"></p>
+        <div class="cta">
+          <a class="btn btn-gold" href="#calc" data-k="ctaCalc"></a>
+          <button class="btn btn-ghost" id="heroGroup" data-k="ctaGroup"></button>
+        </div>
+        <div class="chips"><span data-k="chip1"></span><span data-k="chip2"></span><span data-k="chip3"></span></div>
       </div>
-      <div class="hero-art" aria-hidden="true"><div class="moon">☾</div><div class="arch"></div><span class="star star-one">✦</span><span class="star star-two">✧</span></div>
+      <div class="hero-ring" aria-hidden="true">
+        <svg id="ring" viewBox="0 0 400 400">
+          <circle cx="200" cy="200" r="150" fill="none" stroke="var(--tick)" stroke-width="1" stroke-dasharray="2 7"/>
+          <circle cx="200" cy="200" r="118" fill="none" stroke="var(--gold)" stroke-opacity=".35" stroke-width="1"/>
+          <g id="ticks"></g>
+        </svg>
+        <div class="ring-center"><span class="moon">â˜¾</span><strong id="ringNum"></strong><small id="ringSub"></small></div>
+      </div>
     </section>
 
-    <section class="welcome-row">
-      <div><p class="muted" data-i18n="welcome">مرحباً بك في سبيلي</p><h2 id="welcomeName" data-i18n="guest">ضيفنا الكريم</h2></div>
-      <div class="connection-pill"><span class="pulse"></span><span id="connectionText" data-i18n="demoMode">وضع المعاينة</span></div>
-    </section>
-
-    <section class="grid-layout">
-      <div class="main-column">
-        <article class="panel" id="challenge">
-          <div class="section-heading">
-            <div><span class="eyebrow" data-i18n="sharedGoal">هدفنا المشترك</span><h2 data-i18n="quranChallenge">ختمة القرآن الكريم</h2></div>
-            <span class="tag" id="planLabel">30 يوماً</span>
+    <section class="section reveal" id="calc">
+      <div class="section-head"><span class="eyebrow" data-k="calcEyebrow"></span><h2 data-k="calcTitle"></h2></div>
+      <div class="calc-grid">
+        <article class="panel">
+          <div class="field">
+            <label data-k="people"></label>
+            <div class="stepper"><button type="button" class="round" id="minus">âˆ’</button><output class="big-num" id="peopleNum">2</output><button type="button" class="round" id="plus">+</button></div>
+            <input type="range" id="peopleRange" min="2" max="30" value="2">
           </div>
-          <p class="muted" data-i18n="quranIntro">نتقاسم قراءة القرآن حزباً بعد حزب حتى نتمّ الختمة معاً.</p>
-          <div class="progress-meta"><strong id="totalProgress">0 / 60 حزب</strong><span id="percent">0%</span></div>
-          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-          <div class="today-card">
-            <div class="today-top"><div><span class="muted" data-i18n="today">ورد اليوم</span><h3 id="dayTitle">اليوم الأول</h3></div><span class="date-chip" id="dayCount">اليوم 1</span></div>
-            <div class="partner-tasks" id="dailyTasks">
-              <div class="task-row"><div class="task-person"><span class="person-icon">أ</span><span><b data-i18n="partnerOne">الشريك الأول</b><small>الحزب 1</small></span></div><button class="check-btn" disabled>✓</button></div>
-              <div class="task-row"><div class="task-person"><span class="person-icon second">ب</span><span><b data-i18n="partnerTwo">الشريك الثاني</b><small>الحزب 2</small></span></div><button class="check-btn" disabled>✓</button></div>
+          <div class="field">
+            <label data-k="perLabel"></label>
+            <div class="row">
+              <input type="number" id="perNum" min="1" max="60" value="1" inputmode="numeric">
+              <div class="seg" id="seg"><button type="button" data-p="day" data-k="day"></button><button type="button" data-p="week" data-k="week"></button></div>
             </div>
-            <p class="hint" data-i18n="demoHint">هذه معاينة. اربط Firebase لتفعيل الحسابات والمزامنة بين جهازين.</p>
           </div>
-          <div class="section-actions">
-            <button class="btn btn-primary" id="completeBtn" data-i18n="completeBtn">تسجيل إنجازي</button>
-            <button class="btn btn-outline" id="nextDayBtn" data-i18n="nextDay">اليوم التالي</button>
-          </div>
-        </article>
-
-        <article class="panel" id="other">
-          <div class="section-heading"><div><span class="eyebrow" data-i18n="smallHabits">خطوات يومية</span><h2 data-i18n="otherChallenges">تحدّيات الخير</h2></div></div>
-          <div class="habit-grid">
-            <div class="habit"><span class="habit-icon">☀</span><div><b data-i18n="adhkar">أذكار الصباح والمساء</b><small data-i18n="adhkarDesc">حافظ على أذكارك اليومية</small></div><button class="mini-check" aria-label="Mark done">＋</button></div>
-            <div class="habit"><span class="habit-icon">♡</span><div><b data-i18n="goodDeed">عمل خير</b><small data-i18n="goodDeedDesc">عمل طيب ولو بسيط</small></div><button class="mini-check" aria-label="Mark done">＋</button></div>
-            <div class="habit"><span class="habit-icon">✧</span><div><b data-i18n="reflection">تدبّر آية</b><small data-i18n="reflectionDesc">تأمّل معنى آية اليوم</small></div><button class="mini-check" aria-label="Mark done">＋</button></div>
+          <div class="field"><label data-k="doneLabel"></label><input type="number" id="doneNum" min="0" max="60" value="0" inputmode="numeric"></div>
+          <div class="cta">
+            <button type="button" class="btn btn-em" id="makeGroup" data-k="makeGroup"></button>
+            <button type="button" class="btn btn-ghost" id="shareBtn" data-k="share"></button>
+            <button type="button" class="btn btn-ghost" id="resetBtn" data-k="reset"></button>
           </div>
         </article>
+        <aside class="results">
+          <article class="res-main"><span data-k="resDur"></span><strong id="resDur"></strong><small id="resDurSub"></small></article>
+          <div class="res-grid">
+            <article class="res-card"><span data-k="resLeft"></span><strong id="resLeft"></strong><small id="resLeftSub"></small></article>
+            <article class="res-card"><span data-k="resRate"></span><strong id="resRate"></strong><small id="resRateSub"></small></article>
+            <article class="res-card"><span data-k="resEach"></span><strong id="resEach"></strong><small id="resEachSub"></small></article>
+          </div>
+          <article class="panel prog"><div class="progress-meta"><strong data-k="progress"></strong><span id="percent">0%</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></article>
+        </aside>
       </div>
-
-      <aside class="side-column">
-        <article class="panel partner-panel">
-          <span class="eyebrow" data-i18n="together">معاً</span><h2 data-i18n="partnerTitle">رفيق الرحلة</h2>
-          <div class="partner-avatars"><span>أ</span><i>+</i><span class="avatar-alt">ب</span></div>
-          <p class="muted" data-i18n="partnerDesc">اربط حسابك بشريكك لتتابعا الإنجاز معاً.</p>
-          <button class="btn btn-outline full" id="pairBtn" data-i18n="pairButton">ربط شريك</button>
-          <div class="code-area"><small data-i18n="inviteCode">رمز الدعوة</small><div><strong id="inviteCode">SABILI-2026</strong><button id="copyCode" title="Copy">⧉</button></div></div>
-        </article>
-        <article class="quote-card"><span>❝</span><p data-i18n="quote">أحبّ الأعمال إلى الله أدومها وإن قلّ.</p><small data-i18n="quoteSource">حديث نبوي شريف</small></article>
-        <article class="panel stats-panel"><h3 data-i18n="yourJourney">رحلتنا بالأرقام</h3><div class="stat"><b id="doneDays">0</b><span data-i18n="completedDays">أيام مكتملة</span></div><div class="stat"><b id="remaining">30</b><span data-i18n="remainingDays">يوماً متبقياً</span></div></article>
-      </aside>
     </section>
 
-    <section class="panel setup-panel" id="setup">
-      <div class="section-heading"><div><span class="eyebrow" data-i18n="setupEyebrow">ابدأ الاستخدام</span><h2 data-i18n="accountSetup">إعداد الحساب والربط</h2></div></div>
-      <p class="muted" data-i18n="setupText">يمكنك تجربة الواجهة دون Firebase. لتفعيل الحسابات والربط الحقيقي، أضف إعدادات مشروع Firebase.</p>
-      <div class="plan-picker"><label for="planSelect" data-i18n="planChoice">خطة الختمة</label><select id="planSelect"><option value="30">30 يوماً — حزبان يومياً معاً</option><option value="15">15 يوماً — 4 أحزاب يومياً معاً</option></select></div><div class="setup-actions"><button class="btn btn-primary" id="authBtn" data-i18n="login">تسجيل الدخول / إنشاء حساب</button><button class="btn btn-outline" id="settingsBtn" data-i18n="firebaseGuide">إعداد Firebase</button></div>
+    <section class="section reveal" id="options">
+      <div class="section-head"><span class="eyebrow" data-k="optEyebrow"></span><h2 id="optTitle"></h2></div>
+      <h3 class="opt-h" data-k="day"></h3><div class="opts" id="optDay"></div>
+      <h3 class="opt-h" data-k="week"></h3><div class="opts" id="optWeek"></div>
+    </section>
+
+    <section class="section reveal" id="groups">
+      <div class="section-head"><span class="eyebrow" data-k="gEyebrow"></span><h2 data-k="gTitle"></h2><p class="muted" data-k="gSub"></p></div>
+      <div id="gRoot"></div>
     </section>
   </main>
 
-  <footer><b>سبيلي | SABILI</b><span data-i18n="footer">رفيقك في طريق الخير</span><small>© <span id="year"></span> SABILI - By Maamoun Mares</small></footer>
+  <footer><b>Ø³Ø¨ÙŠÙ„ÙŠ | SABILI</b><span data-k="footer"></span><small>Â© <span id="year"></span> SABILI</small></footer>
 
-  <dialog id="authDialog" class="modal"><form method="dialog" class="modal-card" id="authForm"><button class="close" aria-label="Close">×</button><span class="eyebrow">SABILI ACCOUNT</span><h2 data-i18n="account">حسابك في سبيلي</h2><label data-i18n="email">البريد الإلكتروني</label><input id="email" type="email" placeholder="name@example.com" required><label data-i18n="password">كلمة المرور</label><input id="password" type="password" minlength="6" required><label data-i18n="displayName">اسم المستخدم</label><input id="displayName" type="text" placeholder="اسمك"><div class="modal-actions"><button class="btn btn-primary" id="signupBtn" type="button" data-i18n="signup">إنشاء حساب</button><button class="btn btn-outline" id="loginBtn" type="button" data-i18n="loginOnly">دخول</button></div><p class="hint" id="authMessage"></p></form></dialog>
+  <dialog id="authDialog" class="modal">
+    <div class="modal-card">
+      <button class="close" id="authClose" aria-label="Close">Ã—</button>
+      <div class="auth-art"><span>â˜¾</span></div>
+      <h2 id="authTitle"></h2>
+      <p class="muted" data-k="authSub"></p>
+      <div class="seg" id="authTabs"><button type="button" data-tab="login" data-k="login"></button><button type="button" data-tab="signup" data-k="signup"></button></div>
+      <form id="authForm" class="form-stack">
+        <input id="aName" data-ph="name" autocomplete="name" hidden>
+        <input id="aEmail" type="email" data-ph="email" required autocomplete="email">
+        <div class="pw"><input id="aPw" type="password" minlength="6" data-ph="pw" required autocomplete="current-password"><button type="button" class="eye" id="pwEye" aria-label="Show password">â—‰</button></div>
+        <button class="btn btn-gold full" id="authSubmit"></button>
+        <p class="hint" id="aMsg"></p>
+      </form>
+    </div>
+  </dialog>
+  <div class="toasts" id="toasts"></div>
 
-  <dialog id="pairDialog" class="modal"><form method="dialog" class="modal-card"><button class="close" aria-label="Close">×</button><span class="eyebrow">PARTNERSHIP</span><h2 data-i18n="connectPartner">اربط شريكك</h2><p class="muted" data-i18n="pairExplain">أنشئ رمز دعوة وشاركه مع الشخص الذي تريد خوض الرحلة معه.</p><input id="pairCodeInput" placeholder="SABILI-XXXXXX"><button class="btn btn-primary full" id="joinPairBtn" type="button" data-i18n="join">انضم إلى شريك</button><p class="hint" id="pairMessage"></p></form></dialog>
-
-  <dialog id="guideDialog" class="modal"><form method="dialog" class="modal-card"><button class="close">×</button><h2 data-i18n="firebaseTitle">ربط Firebase</h2><p data-i18n="firebaseSteps">1. أنشئ مشروعاً في Firebase Console. 2. فعّل Authentication بالبريد وكلمة المرور. 3. أنشئ Firestore Database. 4. انسخ إعدادات Web App إلى js/firebase-config.js. 5. انشر قواعد Firestore الموجودة في firestore.rules.</p><a class="btn btn-primary full" href="https://console.firebase.google.com/" target="_blank" rel="noreferrer">Firebase Console ↗</a></form></dialog>
-
-  <script type="module" src="js/app.js"></script>
+  <script src="js/app.js"></script>
+  <script type="module" src="js/groups.js"></script>
 </body>
 </html>
