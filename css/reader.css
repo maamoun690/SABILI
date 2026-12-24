@@ -1,0 +1,79 @@
+/* SABILI - hizb reader. Uses the colors defined in style.css. Every class starts with "qr". */
+@font-face{font-family:"SABILI Quran";src:url("../assets/fonts/sabili-quran.woff2") format("woff2");font-display:block}
+html.qr-open{overflow:hidden}
+
+.qr{width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:hidden}
+.qr[open]{display:flex;flex-direction:column;animation:qr-in .28s cubic-bezier(.2,.8,.2,1)}
+.qr button{cursor:pointer}
+
+/* top bar */
+.qr-top{position:relative;flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));color:#fff;background:linear-gradient(135deg,#145a45,#0a2a22)}
+.qr-btn{flex:none;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:var(--gold2)}
+.qr-icon{display:grid}
+.qr-heading{flex:1;min-width:0;text-align:center;display:grid;line-height:1.4}
+.qr-heading strong{font-size:1.05rem}
+.qr-heading small{color:var(--gold2);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qr-progress{position:absolute;inset:auto 0 0;height:3px;background:rgba(255,255,255,.12)}
+.qr-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:left}
+.qr[dir="rtl"] .qr-progress i{transform-origin:right}
+
+/* page */
+.qr-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:auto}
+.qr-body:focus-visible{outline:none}
+.qr-page{max-width:720px;margin:0 auto;padding:18px max(18px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.qr-sura+.qr-sura{margin-top:36px}
+.qr-sura-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:2px 14px;padding:14px 18px;border-radius:20px;text-align:center;border:1px solid var(--gold);background:var(--card)}
+.qr-sura-head h2{font-size:1.25rem}
+.qr-sura-ar{font-size:1.25rem;font-weight:700;color:var(--gold-d)}
+.qr-sura-head small{flex-basis:100%;color:var(--muted)}
+.qr-basmala,.qr-arabic{font-family:"SABILI Quran","Amiri Quran",serif;font-size:var(--qr-arabic);font-weight:400;line-height:2.35}
+.qr-basmala{text-align:center;color:var(--gold-d);margin-top:14px}
+.qr-verse{padding:18px 0 20px;border-bottom:1px solid var(--line)}
+.qr-num{display:table;padding:2px 12px;border-radius:99px;font:700 .8rem/1.7 Inter,sans-serif;color:var(--gold-d);background:rgba(216,162,58,.15)}
+.qr-arabic{margin:4px 0 8px;overflow-wrap:break-word}
+.qr-text,.qr-notes p{font-family:Inter,Cairo,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:break-word}
+.qr-text{font-size:var(--qr-text);line-height:1.75}
+.qr.no-arabic .qr-arabic,.qr.no-arabic .qr-basmala{display:none}
+.qr.no-arabic .qr-num{margin-bottom:8px}
+.qr-notes{margin-top:8px}
+.qr-notes summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;font-weight:700;font-size:.9rem;color:var(--gold-d);cursor:pointer;list-style:none}
+.qr-notes summary::-webkit-details-marker{display:none}
+.qr-notes summary::before{content:"+";width:22px;height:22px;border-radius:50%;display:grid;place-items:center;line-height:1;border:1.5px solid currentColor}
+.qr-notes[open] summary::before{content:"−"}
+.qr-notes p{padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:calc(var(--qr-text) - 2px);line-height:1.7}
+
+/* source */
+.qr-source{margin-top:34px;padding:20px;border-radius:20px;border:1px solid var(--line);background:var(--card);display:grid;gap:8px;font-size:.92rem;line-height:1.7}
+.qr-source-en{text-align:start}
+.qr-faint{color:var(--muted);font-size:.84rem}
+.qr-link{justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--gold-d);text-decoration:underline;text-underline-offset:4px}
+
+.qr-credit{padding-top:12px;border-top:1px solid var(--line)}
+
+/* messages */
+.qr-note,.qr-message{padding:16px 18px;border-radius:16px;border:1px solid var(--gold);background:var(--card)}
+.qr-note{margin-bottom:18px;font-size:.92rem}
+.qr-message{display:grid;justify-items:center;gap:14px;text-align:center;margin:18px 0;padding:28px 20px}
+.qr-main{min-height:44px;padding:8px 22px;border:0;border-radius:99px;font:700 .95rem Cairo,Inter,sans-serif;color:#0f3a30;background:linear-gradient(135deg,var(--gold2),var(--gold))}
+.qr-loading{display:grid;gap:18px;padding:30px 0}
+.qr-loading p{text-align:center;color:var(--muted);font-weight:600}
+.qr-loading i{height:18px;border-radius:99px;background:var(--line);animation:qr-pulse 1.4s ease-in-out infinite}
+.qr-resume{position:absolute;inset:auto 14px calc(16px + env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:calc(100% - 28px);display:flex;align-items:center;gap:6px;padding:4px 6px;padding-inline-start:18px;border-radius:99px;color:#fff;background:#0f3a30;border:1px solid var(--gold);font-size:.9rem;box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.qr-resume button{min-height:44px;padding:0 14px;border:0;background:none;color:var(--gold2);font-weight:700;white-space:nowrap}
+
+/* settings sheet */
+.qr-veil{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,14,10,.35)}
+.qr-sheet{width:min(560px,100%);display:grid;gap:4px;padding:16px 20px calc(18px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;border:1px solid var(--gold);border-bottom:0;background:var(--solid);animation:qr-up .22s ease-out}
+.qr-row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;font-weight:600}
+.qr-step{display:flex;align-items:center;gap:6px}
+.qr-step button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:none;font-size:1.4rem;line-height:1}
+.qr-step button[aria-disabled="true"]{opacity:.35}
+.qr-step output{min-width:34px;text-align:center;font:700 1rem Inter,sans-serif}
+.qr-row input{appearance:none;flex:none;width:56px;height:32px;padding:0;border-radius:99px;background:var(--muted);position:relative;cursor:pointer;transition:background .2s}
+.qr-row input::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:inset-inline-start .2s}
+.qr-row input:checked{background:#1d7a5a}
+.qr-row input:checked::after{inset-inline-start:28px}
+
+@keyframes qr-in{from{opacity:0;transform:translateY(24px)}}
+@keyframes qr-up{from{transform:translateY(40%);opacity:0}}
+@keyframes qr-pulse{50%{opacity:.4}}
