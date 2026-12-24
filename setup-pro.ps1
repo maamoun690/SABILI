@@ -1,4 +1,4 @@
-# SABILI - professional frontend (Firebase): top-bar account, live khatma ring, calculator, groups
+﻿# SABILI - professional frontend (Firebase). IMPORTANT: this file is saved as UTF-8 with BOM so Arabic text is kept intact.
 # Run inside the SABILI folder:
 #   powershell -ExecutionPolicy Bypass -File .\setup-pro.ps1
 
@@ -9,7 +9,7 @@ New-Item -ItemType Directory -Force -Path (Join-Path $root "js"), (Join-Path $ro
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 function Save($rel, $text) {
   $p = Join-Path $root $rel
-  if (Test-Path $p) { Copy-Item $p ($p + ".before-pro.bak") -Force }
+  if ((Test-Path $p) -and -not (Test-Path ($p + ".before-pro.bak"))) { Copy-Item $p ($p + ".before-pro.bak") -Force }
   [System.IO.File]::WriteAllText($p, $text, $utf8)
   Write-Host "written $rel" -ForegroundColor Green
 }
@@ -40,7 +40,7 @@ $html = @'
     <div class="plan-pill" id="planPill" title="Plan"></div>
     <div class="top-actions">
       <button class="icon-btn" id="langBtn" aria-label="Language">EN</button>
-      <button class="icon-btn" id="themeBtn" aria-label="Theme">◐</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
       <div class="account" id="account"></div>
     </div>
   </header>
@@ -168,7 +168,11 @@ h1,h2,h3{line-height:1.25}
 .nav{display:flex;gap:4px;margin-inline-start:12px}
 .nav a{padding:8px 14px;border-radius:99px;font-weight:600;font-size:.92rem;color:var(--muted);transition:.25s}
 .nav a:hover{color:var(--ink);background:var(--card)}
-.plan-pill{margin-inline-start:auto;padding:7px 16px;border-radius:99px;font:700 .82rem Cairo,Inter;color:var(--gold2);background:var(--em);border:1px solid var(--line);white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+.plan-pill{display:flex;align-items:center;gap:10px;margin-inline-start:auto;padding:7px 16px;border-radius:99px;font:700 .82rem Cairo,Inter;color:var(--gold2);background:var(--em);border:1px solid var(--line);white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+.plan-pill span+span::before,.plan-pill b::before{content:"•";margin-inline-end:10px;opacity:.5}
+.plan-pill b{font-weight:800}
+.skeleton{display:block;width:120px;height:42px;border-radius:99px;background:linear-gradient(90deg,var(--line),var(--card),var(--line));background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.icon-btn{display:grid;place-items:center}
 .top-actions{display:flex;align-items:center;gap:8px}
 .icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:.82rem;transition:.25s}
 .icon-btn:hover{border-color:var(--gold);transform:translateY(-2px)}
@@ -190,6 +194,9 @@ h1,h2,h3{line-height:1.25}
 .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--gold);background:rgba(216,162,58,.1)}
 .btn.full{width:100%}
+.btn{white-space:nowrap}
+.top-actions .btn{padding:9px 18px;font-size:.9rem}
+@media (max-width:520px){.topbar{gap:8px}.top-actions{gap:6px}.top-actions .btn{padding:8px 14px;font-size:.85rem}.icon-btn{width:38px;height:38px}.brand-text small{display:none}}
 .btn.sm{padding:6px 14px;font-size:.85rem}
 
 /* layout */
@@ -197,7 +204,8 @@ h1,h2,h3{line-height:1.25}
 .section{margin-top:70px}
 .section-head{margin-bottom:24px;display:grid;gap:8px}
 .section-head h2{font-size:clamp(1.7rem,3.5vw,2.4rem)}
-.eyebrow{justify-self:start;font:700 .72rem/1 Inter,Cairo;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);background:rgba(216,162,58,.15);padding:7px 12px;border-radius:99px}
+.eyebrow{justify-self:start;font-family:Cairo,Inter,sans-serif;font-weight:700;font-size:.8rem;line-height:1.6;color:var(--gold-d);background:rgba(216,162,58,.15);padding:4px 14px;border-radius:99px}
+html[lang="en"] .eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.72rem}
 .panel{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,30px);box-shadow:var(--sh)}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -330,6 +338,11 @@ $app = @'
   if (hp.get("n")) { S.n = +hp.get("n"); S.k = +hp.get("k") || S.k; S.p = hp.get("p") || S.p; }
   const clamp = (v, a, b) => Math.max(a, Math.min(b, Math.round(+v) || a));
 
+  // Arabic number agreement helpers
+  const arHz = (c) => (c === 1 ? "حزب واحد" : c === 2 ? "حزبان" : c <= 10 ? `${c} أحزاب` : `${c} حزباً`);
+  const arPpl = (c) => (c === 2 ? "شخصان" : c <= 10 ? `${c} أشخاص` : `${c} شخصاً`);
+  const arMonths = (m) => { const x = +m; if (Math.abs(x - 1) < 0.05) return "شهر واحد"; if (Number.isInteger(x)) return x === 2 ? "شهران" : x <= 10 ? `${x} أشهر` : `${x} شهراً`; return `${m} شهر`; };
+  const iso = (s) => `\u2066${s}\u2069`; // keep "2 × 1" in a fixed order inside Arabic text
   const T = {
     ar: {
       navCalc: "الحاسبة", navOpt: "اقتراحات", navGroups: "المجموعات", eyebrow: "رفيقك في طريق الخير",
@@ -342,11 +355,10 @@ $app = @'
       footer: "رفيقك في طريق الخير", login: "تسجيل الدخول", signup: "حساب جديد", authSub: "احفظ مجموعاتك وتابعوا الإنجاز من أي جهاز.",
       name: "الاسم الظاهر", email: "البريد الإلكتروني", pw: "كلمة المرور (6 أحرف على الأقل)", hzs: "حزب", d1: "يوم", w1: "أسبوع",
       ringSub: "لإتمام الختمة", copied: "تم النسخ ✓", shared: "تم نسخ رابط الخطة ✓", finished: "تمّت الختمة 🎉",
-      hz: (c) => (c === 1 ? "حزب واحد" : c === 2 ? "حزبان" : c <= 10 ? `${c} أحزاب` : `${c} حزباً`),
-      ppl: (c) => (c === 2 ? "شخصان" : c <= 10 ? `${c} أشخاص` : `${c} شخصاً`),
+      hz: arHz, ppl: arPpl, hzr: (lo, hi) => `من ${lo} إلى ${hi} ${hi <= 10 ? "أحزاب" : "حزباً"}`,
       unit: (c, p) => p === "day" ? (c === 1 ? "يوم واحد" : c === 2 ? "يومان" : c <= 10 ? `${c} أيام` : `${c} يوماً`) : (c === 1 ? "أسبوع واحد" : c === 2 ? "أسبوعان" : c <= 10 ? `${c} أسابيع` : `${c} أسبوعاً`),
-      per: (p) => (p === "day" ? "يومياً" : "أسبوعياً"), mo: (m) => `≈ ${m} شهر`, last: (x) => `الفترة الأخيرة فيها ${x} فقط`, fin: (d) => `تنتهي في ${d}`,
-      optTitle: (n) => `خيارات مقترحة لـ ${n}`
+      per: (p) => (p === "day" ? "يومياً" : "أسبوعياً"), mo: (m) => `≈ ${arMonths(m)}`, last: (x) => `الفترة الأخيرة فيها ${arHz(x)} فقط`, fin: (d) => `تنتهي في ${d}`,
+      optTitle: (n) => `خيارات مقترحة لمجموعة من ${n === 2 ? "شخصين" : arPpl(n)}`
     },
     en: {
       navCalc: "Calculator", navOpt: "Suggestions", navGroups: "Groups", eyebrow: "Your companion on the path of goodness",
@@ -359,9 +371,9 @@ $app = @'
       footer: "Your companion on the path of goodness", login: "Log in", signup: "Sign up", authSub: "Keep your groups and follow progress from any device.",
       name: "Display name", email: "Email", pw: "Password (min 6 chars)", hzs: "hizb", d1: "day", w1: "week",
       ringSub: "to finish the khatma", copied: "Copied ✓", shared: "Plan link copied ✓", finished: "Khatma complete 🎉",
-      hz: (c) => `${c} hizb`, ppl: (c) => `${c} people`, unit: (c, p) => `${c} ${p}${c === 1 ? "" : "s"}`,
-      per: (p) => (p === "day" ? "per day" : "per week"), mo: (m) => `≈ ${m} months`, last: (x) => `last period has only ${x} hizb`, fin: (d) => `ends ${d}`,
-      optTitle: (n) => `Suggested options for ${n}`
+      hz: (c) => `${c} hizb`, ppl: (c) => `${c} people`, hzr: (lo, hi) => `${lo} to ${hi} hizb`, unit: (c, p) => `${c} ${p}${c === 1 ? "" : "s"}`,
+      per: (p) => (p === "day" ? "per day" : "per week"), mo: (m) => `≈ ${m} months`, last: (x) => `the last period has only ${x} hizb`, fin: (d) => `ends ${d}`,
+      optTitle: (n) => `Suggested options for ${n} people`
     }
   };
 
@@ -376,7 +388,7 @@ $app = @'
     S.n = clamp(S.n, 2, 30); S.k = clamp(S.k, 1, 60); S.done = clamp(S.done || 0, 0, TOTAL); if (S.p !== "week") S.p = "day";
     const rate = Math.min(TOTAL, S.n * S.k), per = Math.ceil(TOTAL / rate), dp = S.p === "day" ? 1 : 7;
     const totalDays = per * dp, rem = TOTAL - S.done, remPer = Math.ceil(rem / rate), remDays = remPer * dp, lastLoad = TOTAL - (per - 1) * rate;
-    const fmt = (d) => new Intl.DateTimeFormat(lang === "ar" ? "ar" : "en-GB", { day: "numeric", month: "long", year: "numeric" }).format(d);
+    const fmt = (d) => new Intl.DateTimeFormat(lang === "ar" ? "ar-u-nu-latn" : "en-GB", { day: "numeric", month: "long", year: "numeric" }).format(d);
 
     $("peopleNum").textContent = S.n; $("peopleRange").value = S.n;
     if (document.activeElement !== $("perNum")) $("perNum").value = S.k;
@@ -388,17 +400,17 @@ $app = @'
     $("resDurSub").textContent = `≈ ${L.unit(totalDays, "day")}${months}` + (lastLoad < rate ? ` · ${L.last(lastLoad)}` : "");
     $("resLeft").textContent = rem === 0 ? L.finished : L.unit(remPer, S.p);
     $("resLeftSub").textContent = rem === 0 ? "" : `${L.hz(rem)} · ${L.fin(fmt(new Date(Date.now() + remDays * 864e5)))}`;
-    $("resRate").textContent = L.hz(rate); $("resRateSub").textContent = `${L.per(S.p)} (${S.n} × ${S.k})`;
+    $("resRate").textContent = L.hz(rate); $("resRateSub").textContent = `${L.per(S.p)} (${iso(S.n + " × " + S.k)})`;
     const lo = Math.floor(TOTAL / S.n), hi = Math.ceil(TOTAL / S.n);
-    $("resEach").textContent = lo === hi ? L.hz(lo) : `${lo}–${hi} ${L.hzs}`; $("resEachSub").textContent = `${L.hz(S.k)} ${L.per(S.p)}`;
+    $("resEach").textContent = lo === hi ? L.hz(lo) : L.hzr(lo, hi); $("resEachSub").textContent = `${L.hz(S.k)} ${L.per(S.p)}`;
     const pct = Math.round((S.done / TOTAL) * 100);
     $("percent").textContent = pct + "%"; $("progressFill").style.width = pct + "%";
 
     document.querySelectorAll("#ticks .t").forEach((t, i) => t.setAttribute("class", "t" + (i < S.done ? " done" : i < S.done + rate ? " next" : "")));
     $("ringNum").textContent = L.unit(per, S.p); $("ringSub").textContent = L.ringSub;
-    $("planPill").textContent = `👥 ${S.n} · ${S.k} ${L.hzs}/${S.p === "day" ? L.d1 : L.w1} · ${L.unit(per, S.p)}`;
+    $("planPill").innerHTML = `<span>👥 ${S.n}</span><span>${S.k} ${L.hzs}/${S.p === "day" ? L.d1 : L.w1}</span><b>${L.unit(per, S.p)}</b>`;
 
-    $("optTitle").textContent = L.optTitle(L.ppl(S.n));
+    $("optTitle").textContent = L.optTitle(S.n);
     const opt = (k, p) => `<button type="button" class="opt${k === S.k && p === S.p ? " active" : ""}" data-k2="${k}" data-p="${p}"><b>${k} ${L.hzs}</b><small>${L.unit(Math.ceil(TOTAL / Math.min(TOTAL, S.n * k)), p)}</small></button>`;
     $("optDay").innerHTML = [1, 2, 3, 4, 5, 6].map((k) => opt(k, "day")).join("");
     $("optWeek").innerHTML = [1, 2, 3, 5, 7, 10, 14].map((k) => opt(k, "week")).join("");
@@ -459,7 +471,7 @@ try {
   fb = { auth: cfg.auth, db: cfg.db, A: await import(AUTH), F: await import(FS) };
 } catch (e) { console.warn("Firebase unavailable:", e); }
 
-let user = null, groups = [], cur = null, viewP = null, mode = "login", unsub = null;
+let user = null, groups = [], cur = null, viewP = null, mode = "login", unsub = null, ready = !fb;
 let pendingJoin = S.hash().get("join") || "";
 
 const G = {
@@ -467,14 +479,16 @@ const G = {
     lockT: "المجموعات للأعضاء", lockP: "سجّل دخولك لإنشاء مجموعة أو الانضمام إلى مجموعة أصدقائك.", createT: "إنشاء مجموعة", gname: "اسم المجموعة", create: "إنشاء المجموعة",
     or: "أو", joinT: "الانضمام برمز", join: "انضمام", none: "لا توجد مجموعة بعد. أنشئ واحدة أو انضم برمز الدعوة.", wait: "في انتظار اكتمال الأعضاء", ready: "اكتمل العدد، يمكنك بدء الختمة",
     start: "ابدأ الختمة", members: "أعضاء", code: "الرمز", copyInv: "نسخ رابط الدعوة", done: "أنجزتم", hizb: "الأحزاب", prev: "السابق", next: "التالي", you: "أنت",
-    plan: (n, k, p) => `الخطة: ${n} أشخاص × ${k} حزب ${p === "day" ? "يومياً" : "أسبوعياً"}`, period: (p) => (p === "day" ? "اليوم" : "الأسبوع"), created: "تم إنشاء المجموعة ✓", joined: "تم الانضمام ✓",
+    plan: (n, k, p) => `الخطة: ${S.T("ppl")(n)} — ${S.T("hz")(k)} لكل شخص ${S.T("per")(p)}`,
+    doneT: (d) => `أنجزتم ${d} من ${TOTAL} حزباً`, rng: (a, b) => (a === b ? `الحزب ${a}` : `الأحزاب من ${a} إلى ${b}`), period: (p) => (p === "day" ? "اليوم" : "الأسبوع"), created: "تم إنشاء المجموعة ✓", joined: "تم الانضمام ✓",
     errs: { "auth/email-already-in-use": "البريد مستخدم من قبل", "auth/invalid-credential": "البريد أو كلمة المرور غير صحيحة", "auth/invalid-email": "بريد غير صالح", "auth/weak-password": "كلمة المرور ضعيفة", "auth/operation-not-allowed": "فعّل Email/Password في Firebase", "permission-denied": "قواعد Firestore ترفض العملية، انشر القواعد الجديدة", "auth/network-request-failed": "تحقق من الاتصال بالإنترنت" },
     nf: "الرمز غير موجود", st: "بدأت الختمة، لا يمكن الانضمام", fu: "المجموعة مكتملة" },
   en: { notCfg: "Firebase is not configured: check js/firebase-config.js", loginT: "Welcome back", signupT: "Create your account", logout: "Log out", myGroups: "My groups",
     lockT: "Groups are for members", lockP: "Log in to create a group or join your friends' group.", createT: "Create a group", gname: "Group name", create: "Create group",
     or: "or", joinT: "Join with a code", join: "Join", none: "No group yet. Create one or join with an invite code.", wait: "Waiting for all members", ready: "Group is full, you can start the khatma",
     start: "Start the khatma", members: "members", code: "Code", copyInv: "Copy invite link", done: "Done", hizb: "Hizb", prev: "Previous", next: "Next", you: "You",
-    plan: (n, k, p) => `Plan: ${n} people × ${k} hizb ${p === "day" ? "per day" : "per week"}`, period: (p) => (p === "day" ? "Day" : "Week"), created: "Group created ✓", joined: "Joined ✓",
+    plan: (n, k, p) => `Plan: ${S.T("ppl")(n)}, ${S.T("hz")(k)} each ${S.T("per")(p)}`,
+    doneT: (d) => `Done ${d} of ${TOTAL} hizb`, rng: (a, b) => (a === b ? `Hizb ${a}` : `Hizb ${a}–${b}`), period: (p) => (p === "day" ? "Day" : "Week"), created: "Group created ✓", joined: "Joined ✓",
     errs: { "auth/email-already-in-use": "Email already in use", "auth/invalid-credential": "Wrong email or password", "auth/invalid-email": "Invalid email", "auth/weak-password": "Weak password", "auth/operation-not-allowed": "Enable Email/Password in Firebase", "permission-denied": "Firestore rules denied this - publish the new rules", "auth/network-request-failed": "Check your internet connection" },
     nf: "Code not found", st: "The khatma already started", fu: "Group is full" }
 };
@@ -486,6 +500,7 @@ const uname = (u) => u.displayName || (u.email || "").split("@")[0];
 // ---------- account (top bar) ----------
 function renderAccount() {
   const el = $("account");
+  if (!ready) { el.innerHTML = `<span class="skeleton"></span>`; return; }
   if (!user) { el.innerHTML = `<button class="btn btn-gold" data-act="openAuth">${S.T("login")}</button>`; return; }
   el.innerHTML = `<button class="avatar-btn" data-act="menu" aria-label="Account">${esc((uname(user)[0] || "؟").toUpperCase())}</button>
     <div class="menu" id="menu" hidden><div class="menu-head"><b>${esc(uname(user))}</b><small>${esc(user.email || "")}</small></div>
@@ -522,6 +537,7 @@ $("pwEye").onclick = () => { $("aPw").type = $("aPw").type === "password" ? "tex
 // ---------- groups ----------
 function renderGroups() {
   const root = $("gRoot");
+  if (!ready) { root.innerHTML = ""; return; }
   if (!user) {
     root.innerHTML = `<div class="locked"><span class="lock">🔒</span><h3>${t().lockT}</h3><p class="muted">${t().lockP}</p><button class="btn btn-gold" data-act="openAuth">${S.T("login")}</button></div>`;
     return;
@@ -542,7 +558,7 @@ function renderSide() {
 function renderMain() {
   const box = $("gMain"); if (!box) return; const L = t();
   const g = groups.find((x) => x.code === cur);
-  const chips = groups.length > 1 ? `<div class="opts" style="margin-bottom:12px">${groups.map((x) => `<button class="opt${x.code === cur ? " active" : ""}" data-act="pick" data-code="${x.code}"><b>${esc(x.name)}</b><small>${x.members.length}/${x.capacity}</small></button>`).join("")}</div>` : "";
+  const chips = groups.length > 1 ? `<div class="opts" style="margin-bottom:12px">${groups.map((x) => `<button class="opt${x.code === cur ? " active" : ""}" data-act="pick" data-code="${x.code}"><b>${esc(x.name)}</b><small><bdi dir="ltr">${x.members.length} / ${x.capacity}</bdi></small></button>`).join("")}</div>` : "";
   if (!g) { box.innerHTML = `<div class="empty"><span>✦</span><p class="muted">${L.none}</p></div>`; return; }
   const n = g.capacity, k = g.perPeriod, dp = g.period === "day" ? 1 : 7, rate = Math.min(TOTAL, n * k), periods = Math.ceil(TOTAL / rate), started = !!g.started;
   const curP = started ? Math.min(periods, Math.floor((Date.now() - g.startDate) / (dp * 864e5)) + 1) : 0;
@@ -553,10 +569,10 @@ function renderMain() {
     const list = started ? Array.from({ length: k }, (_, j) => s0 + j).filter((h) => h <= TOTAL) : [];
     const mine = uid === user.uid, nm = (g.names && g.names[uid]) || "—";
     const hz = list.map((h) => `<button class="hizb-chip${done["h" + h] ? " done" : ""}" data-act="tick" data-h="${h}" ${mine ? "" : "disabled"}>${h}</button>`).join("");
-    return `<div class="member-card${mine ? " mine" : ""}"><div class="member-top"><span class="av a${i % 4}">${esc((nm[0] || "؟").toUpperCase())}</span><div><b>${esc(nm)}${mine ? ` <small style="display:inline">(${L.you})</small>` : ""}${uid === g.owner ? " ★" : ""}</b><small>${list.length ? `${L.hizb} ${list[0]}${list.length > 1 ? "–" + list[list.length - 1] : ""}` : ""}</small></div></div>${hz ? `<div class="hizb-grid">${hz}</div>` : ""}</div>`;
+    return `<div class="member-card${mine ? " mine" : ""}"><div class="member-top"><span class="av a${i % 4}">${esc((nm[0] || "؟").toUpperCase())}</span><div><b>${esc(nm)}${mine ? ` <small style="display:inline">(${L.you})</small>` : ""}${uid === g.owner ? " ★" : ""}</b><small>${list.length ? L.rng(list[0], list[list.length - 1]) : ""}</small></div></div>${hz ? `<div class="hizb-grid">${hz}</div>` : ""}</div>`;
   }).join("");
-  box.innerHTML = `${chips}<div class="panel"><div class="g-head" style="margin-top:0"><div><h3>${esc(g.name)}</h3><p class="muted">${L.code}: <b>${g.code}</b></p></div><div><span class="tag">${g.members.length}/${n} ${L.members}</span></div></div>
-    <div class="progress-meta"><strong>${L.done}: ${doneN} / ${TOTAL}</strong><span>${pct}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+  box.innerHTML = `${chips}<div class="panel"><div class="g-head" style="margin-top:0"><div><h3>${esc(g.name)}</h3><p class="muted">${L.code}: <b><bdi dir="ltr">${g.code}</bdi></b></p></div><div><span class="tag">👥 <bdi dir="ltr">${g.members.length} / ${n}</bdi></span></div></div>
+    <div class="progress-meta"><strong>${L.doneT(doneN)}</strong><span>${pct}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
     <div class="cta" style="margin-top:14px"><button class="btn btn-ghost sm" data-act="copyInv">${L.copyInv}</button>${!started && full && g.owner === user.uid ? `<button class="btn btn-gold sm" data-act="start">${L.start}</button>` : ""}</div>
     ${started ? `<div class="nav-p"><button class="btn btn-ghost sm" data-act="prevP" ${vp <= 1 ? "disabled" : ""}>${L.prev}</button><b>${L.period(g.period)} ${vp} / ${periods}</b><button class="btn btn-ghost sm" data-act="nextP" ${vp >= periods ? "disabled" : ""}>${L.next}</button></div>` : `<p class="hint" style="margin-top:12px">${full ? L.ready : L.wait}</p>`}
     <div class="members">${cards}</div></div>`;
@@ -620,7 +636,7 @@ S.onLang(() => { renderAccount(); renderGroups(); });
 renderAccount(); renderGroups();
 if (pendingJoin) { S.toast(S.lang() === "ar" ? "رابط دعوة: سجّل دخولك ثم اضغط انضمام" : "Invite link: log in, then press Join"); }
 if (fb) {
-  fb.A.onAuthStateChanged(fb.auth, (u) => { user = u; renderAccount(); renderGroups(); watchGroups(); });
+  fb.A.onAuthStateChanged(fb.auth, (u) => { user = u; ready = true; renderAccount(); renderGroups(); watchGroups(); });
 }
 '@
 Save "js\groups.js" $groups
@@ -661,6 +677,12 @@ service cloud.firestore {
 }
 '@
 Save "firestore.rules" $rules
+
+# ---- Arabic encoding self-check ----
+$probe = -join ([char[]](0x0633,0x0628,0x064A,0x0644,0x064A))
+$written = [System.IO.File]::ReadAllText((Join-Path $root "index.html"), [System.Text.Encoding]::UTF8)
+if ($written.Contains($probe)) { Write-Host "Arabic text check: OK" -ForegroundColor Green }
+else { Write-Host "ENCODING PROBLEM: Arabic text is garbled. Use the ready-made folder (sabili-pro.zip) instead of this script." -ForegroundColor Red }
 
 Write-Host "`nSABILI pro frontend installed (old files kept as *.before-pro.bak)." -ForegroundColor Cyan
 Write-Host "1) Firebase Console > Firestore > Rules: paste firestore.rules > Publish"
