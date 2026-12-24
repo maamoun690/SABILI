@@ -39,7 +39,7 @@ const icon = (path) => {
 const CLOSE = '<path d="M6 6l12 12M18 6L6 18"/>';
 const TUNE = '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>';
 
-const suraName = (names, sura, lang) => (names[sura - 1] ? names[sura - 1][lang === "ar" ? 0 : 1] : String(sura));
+const suraName = (names, sura, lang) => (names[sura - 1] ? names[sura - 1][readerDir(lang) === "rtl" ? 0 : 1] : String(sura));
 
 // ---------- open and close ----------
 export async function openReader(hizb, { tracking = null, onClose = null } = {}) {
@@ -163,7 +163,7 @@ function suraSection(v, part, meta) {
   const section = el("section", { class: "qr-sura", "data-sura": part.sura }, [
     el("header", { class: "qr-sura-head" }, [
       el("h2", { text: suraName(names, part.sura, lang) }),
-      lang === "ar" || !names[part.sura - 1] ? null : el("span", { lang: "ar", dir: "rtl", class: "qr-sura-ar", text: names[part.sura - 1][0] }),
+      readerDir(lang) === "rtl" || !names[part.sura - 1] ? null : el("span", { lang: "ar", dir: "rtl", class: "qr-sura-ar", text: names[part.sura - 1][0] }),
       el("small", { text: t.verses(part.from, part.to) })
     ])
   ]);

@@ -16,12 +16,14 @@ function render() {
   $("check").textContent = missing.length ? "Missing: " + missing.join(", ") : `Complete: ${ar.size} texts`;
   $("rows").replaceChildren(...[...ar].map(([key, v]) => {
     const tr = document.createElement("tr");
-    for (const [text, dir] of [[key, "ltr"], [show(key, v), "rtl"], [show(key, other.get(key)), all[code].dir]]) {
-      const td = document.createElement("td"); td.textContent = text; td.dir = dir; td.style.whiteSpace = "pre-line"; tr.append(td);
+    for (const [text, dir, lang] of [[key, "ltr", "en"], [show(key, v), "rtl", "ar"], [show(key, other.get(key)), all[code].dir, code]]) {
+      const td = document.createElement("td"); td.textContent = text; td.dir = dir; td.lang = lang; td.style.whiteSpace = "pre-line"; tr.append(td);
     }
     return tr;
   }));
 }
-$("lang").append(...Object.keys(all).filter((c) => c !== "ar").reverse().map((c) => new Option(all[c].name, c)));
+$("lang").append(...Object.keys(all).filter((c) => c !== "ar").reverse().map((c) => new Option(all[c].name + (all[c].draft ? " (draft)" : ""), c)));
+const asked = new URLSearchParams(location.search).get("lang");
+if (asked && Object.hasOwn(all, asked) && asked !== "ar") $("lang").value = asked;
 $("lang").onchange = render;
 render();

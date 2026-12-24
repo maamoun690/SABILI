@@ -13,7 +13,10 @@
   const iso = (s) => `\u2066${s}\u2069`; // keep "2 × 1" in a fixed order inside Arabic text
   const I18N = window.SABILI_I18N; // one file per language in js/i18n
   const T = Object.fromEntries(Object.entries(I18N).map(([code, l]) => [code, l.app]));
-  if (!Object.hasOwn(I18N, lang)) lang = "ar";
+  // Languages marked "draft" are hidden until a native speaker has reviewed them. Reviewers open the site with ?drafts
+  const preview = new URLSearchParams(location.search).has("drafts");
+  const menu = Object.entries(I18N).filter(([, l]) => preview || !l.draft);
+  if (!menu.some(([code]) => code === lang)) lang = "ar";
 
   function toast(msg, bad) {
     const el = document.createElement("div");
@@ -83,7 +86,7 @@
   };
   const makeGroup = () => { document.getElementById("groups").scrollIntoView({ behavior: "smooth" }); document.dispatchEvent(new CustomEvent("sabili:make-group")); };
   $("makeGroup").onclick = makeGroup; $("heroGroup").onclick = makeGroup;
-  $("langSel").innerHTML = Object.entries(I18N).map(([code, l]) => `<option value="${code}" lang="${code}">${l.name}</option>`).join("");
+  $("langSel").innerHTML = menu.map(([code, l]) => `<option value="${code}" lang="${code}">${l.name}</option>`).join("");
   $("langSel").onchange = (e) => { lang = e.target.value; localStorage.setItem("sabili-lang", lang); applyLang(); };
   $("themeBtn").onclick = () => { const d = document.documentElement.dataset.theme !== "dark"; document.documentElement.dataset.theme = d ? "dark" : "light"; localStorage.setItem("sabili-theme", d ? "dark" : "light"); };
   const th = localStorage.getItem("sabili-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");

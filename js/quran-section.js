@@ -2,7 +2,7 @@
 // It passes no tracking to the reader, so nothing read here can mark a hizb in a group.
 import { el } from "./quran/dom.js";
 import { getHizb, HIZB_COUNT } from "./quran/hizb.js";
-import { readerLang, readerStrings } from "./i18n/reader-strings.js";
+import { readerDir, readerLang, readerStrings } from "./i18n/reader-strings.js";
 
 const root = document.getElementById("quran"), nav = document.getElementById("quranNav");
 const numbers = Array.from({ length: HIZB_COUNT }, (_, i) => i + 1);
@@ -17,7 +17,7 @@ function render() {
   const lang = readerLang(), strings = readerStrings(lang), t = strings.section;
   const card = (n) => {
     const first = starts[n - 1]; // unknown only if the map could not be loaded
-    const place = first && names[first.sura - 1] ? `${names[first.sura - 1][lang === "ar" ? 0 : 1]} ${first.from}` : "";
+    const place = first && names[first.sura - 1] ? `${names[first.sura - 1][readerDir(lang) === "rtl" ? 0 : 1]} ${first.from}` : "";
     return el("li", {}, [el("button", { type: "button", class: "hizb-card", onclick: (e) => { e.currentTarget.focus({ preventScroll: true }); open(n, t); } }, [
       el("b", { text: strings.hizb(n) }), place ? el("small", {}, [el("bdi", { text: place })]) : null
     ])]);

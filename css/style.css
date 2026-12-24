@@ -1,4 +1,7 @@
 /* SABILI - professional design */
+/* Bengali letters for the interface font, downloaded only when Bengali text is on the page */
+@font-face{font-family:Cairo;font-weight:200 500;font-display:swap;src:url("../assets/fonts/noto-sans-bengali.woff2") format("woff2");unicode-range:U+0964-0965,U+0980-09FF}
+@font-face{font-family:Cairo;font-weight:600 900;font-display:swap;src:url("../assets/fonts/noto-sans-bengali-bold.woff2") format("woff2");unicode-range:U+0964-0965,U+0980-09FF}
 :root{--bg:#f6f2e9;--ink:#0e2620;--muted:#5b6f67;--card:rgba(255,255,255,.7);--solid:#fff;--line:rgba(14,38,32,.1);--tick:rgba(14,38,32,.2);
   --em:#0f3a30;--em2:#1d7a5a;--em3:#36b98a;--gold:#d8a23a;--gold2:#f4d98f;--gold-d:#8f620e;--sh:0 30px 60px -32px rgba(15,58,48,.5);--r:26px;color-scheme:light}
 :root[data-theme="dark"]{--bg:#06140f;--ink:#eaf4ee;--muted:#93aaa0;--card:rgba(16,44,36,.62);--solid:#0f2a22;--line:rgba(244,217,143,.14);--tick:rgba(147,170,160,.28);--gold-d:#f4d98f;--sh:0 30px 60px -32px rgba(0,0,0,.85);color-scheme:dark}
@@ -60,7 +63,7 @@ h1,h2,h3{line-height:1.25}
 .section-head{margin-bottom:24px;display:grid;gap:8px}
 .section-head h2{font-size:clamp(1.7rem,3.5vw,2.4rem)}
 .eyebrow{justify-self:start;font-family:Cairo,Inter,sans-serif;font-weight:700;font-size:.8rem;line-height:1.6;color:var(--gold-d);background:rgba(216,162,58,.15);padding:4px 14px;border-radius:99px}
-html:is([lang="en"],[lang="fr"]) .eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.72rem}
+html:is([lang="en"],[lang="fr"],[lang="de"],[lang="es"],[lang="id"]) .eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.72rem}
 .panel{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,30px);box-shadow:var(--sh)}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -177,8 +180,8 @@ footer b{color:var(--ink);font-size:1.1rem}
 @media (max-width:900px){.hero,.calc-grid,.g-grid{grid-template-columns:1fr}.hero{text-align:center}.hero p{margin-inline:auto}.hero .eyebrow{justify-self:center}.cta,.chips{justify-content:center}.hero-ring{order:-1;width:min(78%,320px)}}
 @media (max-width:520px){.res-grid{grid-template-columns:1fr}.section{margin-top:50px}}
 
-/* longer French labels stay on one line */
-html[lang="fr"] .seg button{flex:auto;padding-inline:8px;font-size:.92rem;white-space:nowrap}
+/* longer labels stay on one line */
+html:is([lang="fr"],[lang="de"],[lang="es"],[lang="id"],[lang="ur"],[lang="bn"]) .seg button{flex:auto;padding-inline:8px;font-size:.92rem;white-space:nowrap}
 
 /* language menu: the native list sits, invisible, over the round button */
 .lang-pick{position:relative;overflow:hidden}
