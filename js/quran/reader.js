@@ -7,7 +7,7 @@ import { el } from "./dom.js";
 import { attribution } from "./sources.js";
 import { completionPanel } from "./completion.js";
 import { currentTranslation, getPrefs, setPref, getPlace, setPlace, LIMITS } from "./prefs.js";
-import { readerLang, readerStrings } from "../i18n/reader-strings.js";
+import { readerDir, readerLang, readerStrings } from "../i18n/reader-strings.js";
 
 const BASMALA = "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ"; // same characters as QuranEnc's verse 1:1
 // Scripts that need their own reading font, with a sample used to load it.
@@ -61,7 +61,7 @@ export async function openReader(hizb, { tracking = null, onClose = null } = {})
   v.body.addEventListener("scroll", onScroll, { passive: true });
   v.sheet = buildSheet(v);
   v.gear = el("button", { type: "button", class: "qr-btn", "aria-label": t.settings, "aria-expanded": "false", onclick: () => toggleSheet(v.sheet.hidden) }, [icon(TUNE)]);
-  v.dialog = el("dialog", { class: "qr", lang, dir: lang === "ar" ? "rtl" : "ltr", "aria-labelledby": "qrTitle" }, [
+  v.dialog = el("dialog", { class: "qr", lang, dir: readerDir(lang), "aria-labelledby": "qrTitle" }, [
     el("header", { class: "qr-top" }, [
       el("button", { type: "button", class: "qr-btn", "aria-label": t.close, onclick: requestClose }, [icon(CLOSE)]),
       el("div", { class: "qr-heading" }, [v.title, v.range]), v.gear, v.bar

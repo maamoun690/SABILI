@@ -1,5 +1,5 @@
 // SABILI - reading preferences, stored on this device only (one localStorage key).
-import { APPROVED } from "./api.js";
+import { APPROVED, LANGUAGES } from "./api.js";
 
 const KEY = "sabili-reader";
 export const LIMITS = { arabicSize: [22, 46, 3], textSize: [14, 26, 2] }; // min, max, step (px)
@@ -24,8 +24,9 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } c
 export function getPrefs() { return (state ||= load()); }
 export function setPref(name, value) { getPrefs()[name] = value; save(); }
 
-// The reader's own choice always wins. Before a choice, the default follows the interface language.
-export const currentTranslation = (lang) => getPrefs().chosen || (lang === "en" ? "english_rwwad" : "french_rashid");
+// The reader's own choice always wins. Before a choice, the default follows the interface language
+// (French with the Arabic interface).
+export const currentTranslation = (lang) => getPrefs().chosen || LANGUAGES.find((l) => l.code === lang)?.keys[0] || "french_rashid";
 
 // Last verse seen in a hizb ("2:270"). This is a bookmark, not completion.
 export const getPlace = (hizb) => getPrefs().places[hizb] || null;

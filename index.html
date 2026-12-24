@@ -23,8 +23,8 @@
     </nav>
     <div class="plan-pill" id="planPill" title="Plan"></div>
     <div class="top-actions">
-      <button class="icon-btn" id="langBtn" aria-label="Language">EN</button>
-      <button class="icon-btn" id="themeBtn" aria-label="Theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+      <span class="icon-btn lang-pick"><span id="langCode" aria-hidden="true">ع</span><select id="langSel" data-al="langLabel"></select></span>
+      <button class="icon-btn" id="themeBtn" data-al="themeLabel" aria-label="Theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
       <div class="account" id="account"></div>
     </div>
   </header>
@@ -104,7 +104,7 @@
 
   <dialog id="authDialog" class="modal">
     <div class="modal-card">
-      <button class="close" id="authClose" aria-label="Close">×</button>
+      <button class="close" id="authClose" data-al="closeLabel" aria-label="Close">×</button>
       <div class="auth-art"><span>☾</span></div>
       <h2 id="authTitle"></h2>
       <p class="muted" data-k="authSub"></p>
@@ -112,7 +112,7 @@
       <form id="authForm" class="form-stack">
         <input id="aName" data-ph="name" autocomplete="name" hidden>
         <input id="aEmail" type="email" data-ph="email" required autocomplete="email">
-        <div class="pw"><input id="aPw" type="password" minlength="6" data-ph="pw" required autocomplete="current-password"><button type="button" class="eye" id="pwEye" aria-label="Show password">◉</button></div>
+        <div class="pw"><input id="aPw" type="password" minlength="6" data-ph="pw" required autocomplete="current-password"><button type="button" class="eye" id="pwEye" data-al="showPw" aria-label="Show password">◉</button></div>
         <button class="btn btn-gold full" id="authSubmit"></button>
         <p class="hint" id="aMsg"></p>
       </form>
@@ -120,6 +120,9 @@
   </dialog>
   <div class="toasts" id="toasts"></div>
 
+  <script src="js/i18n/ar.js"></script>
+  <script src="js/i18n/en.js"></script>
+  <script src="js/i18n/fr.js"></script>
   <script src="js/app.js"></script>
   <script type="module" src="js/groups.js"></script>
   <script type="module" src="js/sources-panel.js"></script>

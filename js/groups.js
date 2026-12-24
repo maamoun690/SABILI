@@ -12,29 +12,7 @@ try {
 let user = null, groups = [], cur = null, viewP = null, mode = "login", unsub = null, ready = !fb, creating = false;
 let pendingJoin = S.hash().get("join") || "";
 
-const G = {
-  ar: { notCfg: "Firebase غير مفعّل: راجع js/firebase-config.js", loginT: "أهلاً بعودتك", signupT: "أنشئ حسابك", logout: "تسجيل الخروج", myGroups: "مجموعاتي",
-    lockT: "المجموعات للأعضاء", lockP: "سجّل دخولك لإنشاء مجموعة أو الانضمام إلى مجموعة أصدقائك.", createT: "إنشاء مجموعة", gname: "اسم المجموعة", create: "إنشاء المجموعة",
-    or: "أو", joinT: "الانضمام برمز", join: "انضمام", none: "لا توجد مجموعة بعد. أنشئ واحدة أو انضم برمز الدعوة.", wait: "في انتظار اكتمال الأعضاء", ready: "اكتمل العدد، يمكنك بدء الختمة",
-    start: "ابدأ الختمة", members: "أعضاء", code: "الرمز", copyInv: "نسخ رابط الدعوة", done: "أنجزتم", hizb: "الأحزاب", prev: "السابق", next: "التالي", you: "أنت", read: "قراءة", readErr: "تعذّر فتح صفحة القراءة. متابعة الختمة تعمل كالمعتاد.",
-    needName: "اكتب اسماً للمجموعة أولاً", creating: "جارٍ الإنشاء…", del: "حذف المجموعة", delT: (n) => `حذف «${n}»؟`, cancel: "إلغاء", delNow: "حذف نهائي", deleting: "جارٍ الحذف…", deleted: "تم حذف المجموعة ✓",
-    delP: (m, d) => `سيُحذف تقدّم الختمة (${d} من ${TOTAL}) ${m > 1 ? "عند جميع الأعضاء" : ""} نهائياً، ولا يمكن التراجع.`,
-    plan: (n, k, p) => `الخطة: ${S.T("ppl")(n)} — ${S.T("hz")(k)} لكل شخص ${S.T("per")(p)}`,
-    doneT: (d) => `أنجزتم ${d} من ${TOTAL} حزباً`, rng: (a, b) => (a === b ? `الحزب ${a}` : `الأحزاب من ${a} إلى ${b}`), period: (p) => (p === "day" ? "اليوم" : "الأسبوع"), created: "تم إنشاء المجموعة ✓", joined: "تم الانضمام ✓",
-    errs: { "auth/email-already-in-use": "البريد مستخدم من قبل", "auth/invalid-credential": "البريد أو كلمة المرور غير صحيحة", "auth/invalid-email": "بريد غير صالح", "auth/weak-password": "كلمة المرور ضعيفة", "auth/operation-not-allowed": "فعّل Email/Password في Firebase", "permission-denied": "قواعد Firestore ترفض العملية، انشر القواعد الجديدة", "auth/network-request-failed": "تحقق من الاتصال بالإنترنت" },
-    nf: "الرمز غير موجود", st: "بدأت الختمة، لا يمكن الانضمام", fu: "المجموعة مكتملة" },
-  en: { notCfg: "Firebase is not configured: check js/firebase-config.js", loginT: "Welcome back", signupT: "Create your account", logout: "Log out", myGroups: "My groups",
-    lockT: "Groups are for members", lockP: "Log in to create a group or join your friends' group.", createT: "Create a group", gname: "Group name", create: "Create group",
-    or: "or", joinT: "Join with a code", join: "Join", none: "No group yet. Create one or join with an invite code.", wait: "Waiting for all members", ready: "Group is full, you can start the khatma",
-    start: "Start the khatma", members: "members", code: "Code", copyInv: "Copy invite link", done: "Done", hizb: "Hizb", prev: "Previous", next: "Next", you: "You", read: "Read", readErr: "The reader could not open. Your khatma tracking still works.",
-    needName: "Enter a group name first", creating: "Creating…", del: "Delete group", delT: (n) => `Delete “${n}”?`, cancel: "Cancel", delNow: "Delete permanently", deleting: "Deleting…", deleted: "Group deleted ✓",
-    delP: (m, d) => `The khatma progress (${d} of ${TOTAL}) will be deleted permanently${m > 1 ? " for all members" : ""}. This cannot be undone.`,
-    plan: (n, k, p) => `Plan: ${S.T("ppl")(n)}, ${S.T("hz")(k)} each ${S.T("per")(p)}`,
-    doneT: (d) => `Done ${d} of ${TOTAL} hizb`, rng: (a, b) => (a === b ? `Hizb ${a}` : `Hizb ${a}–${b}`), period: (p) => (p === "day" ? "Day" : "Week"), created: "Group created ✓", joined: "Joined ✓",
-    errs: { "auth/email-already-in-use": "Email already in use", "auth/invalid-credential": "Wrong email or password", "auth/invalid-email": "Invalid email", "auth/weak-password": "Weak password", "auth/operation-not-allowed": "Enable Email/Password in Firebase", "permission-denied": "Firestore rules denied this - publish the new rules", "auth/network-request-failed": "Check your internet connection" },
-    nf: "Code not found", st: "The khatma already started", fu: "Group is full" }
-};
-const t = () => G[S.lang()];
+const t = () => window.SABILI_I18N[S.lang()].groups;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const errText = (e) => t().errs[e.code] || e.message || String(e);
 const uname = (u) => u.displayName || (u.email || "").split("@")[0];
@@ -44,7 +22,7 @@ function renderAccount() {
   const el = $("account");
   if (!ready) { el.innerHTML = `<span class="skeleton"></span>`; return; }
   if (!user) { el.innerHTML = `<button class="btn btn-gold" data-act="openAuth">${S.T("login")}</button>`; return; }
-  el.innerHTML = `<button class="avatar-btn" data-act="menu" aria-label="Account">${esc((uname(user)[0] || "؟").toUpperCase())}</button>
+  el.innerHTML = `<button class="avatar-btn" data-act="menu" aria-label="${t().account}">${esc((uname(user)[0] || "؟").toUpperCase())}</button>
     <div class="menu" id="menu" hidden><div class="menu-head"><b>${esc(uname(user))}</b><small>${esc(user.email || "")}</small></div>
     <a href="#groups" data-act="closeMenu">${t().myGroups}</a><button data-act="logout">${t().logout}</button></div>`;
 }
@@ -250,7 +228,7 @@ setInterval(() => { const el = $("gPlan"); if (el) { const p = S.plan(); el.text
 S.onLang(() => { renderAccount(); renderGroups(); });
 
 renderAccount(); renderGroups();
-if (pendingJoin) { S.toast(S.lang() === "ar" ? "رابط دعوة: سجّل دخولك ثم اضغط انضمام" : "Invite link: log in, then press Join"); }
+if (pendingJoin) { S.toast(t().invite); }
 if (fb) {
   fb.A.onAuthStateChanged(fb.auth, (u) => { user = u; ready = true; renderAccount(); renderGroups(); watchGroups(); });
 }

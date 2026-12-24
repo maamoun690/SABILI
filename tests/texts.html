@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SABILI - interface texts</title>
+<style>
+  :root{color-scheme:light dark} body{font:16px/1.6 system-ui,sans-serif;max-width:1000px;margin:auto;padding:20px}
+  table{width:100%;border-collapse:collapse} td,th{padding:8px;border-bottom:1px solid #8885;vertical-align:top;text-align:start} td:first-child{font:12px monospace;opacity:.7;overflow-wrap:anywhere;max-width:120px}
+  select{font:inherit;padding:8px} #check{font-weight:700}
+</style>
+</head>
+<body>
+<h1>Interface texts</h1>
+<p>For proofreading. Numbers and names are examples.</p>
+<p><label>Language <select id="lang"></select></label></p>
+<p id="check"></p>
+<table><thead><tr><th>Key</th><th>العربية</th><th id="head"></th></tr></thead><tbody id="rows"></tbody></table>
+<script src="../js/i18n/ar.js"></script>
+<script src="../js/i18n/en.js"></script>
+<script src="../js/i18n/fr.js"></script>
+<script src="texts.js"></script>
+</body>
+</html>

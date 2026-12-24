@@ -60,7 +60,7 @@ h1,h2,h3{line-height:1.25}
 .section-head{margin-bottom:24px;display:grid;gap:8px}
 .section-head h2{font-size:clamp(1.7rem,3.5vw,2.4rem)}
 .eyebrow{justify-self:start;font-family:Cairo,Inter,sans-serif;font-weight:700;font-size:.8rem;line-height:1.6;color:var(--gold-d);background:rgba(216,162,58,.15);padding:4px 14px;border-radius:99px}
-html[lang="en"] .eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.72rem}
+html:is([lang="en"],[lang="fr"]) .eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.72rem}
 .panel{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,30px);box-shadow:var(--sh)}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -176,3 +176,12 @@ footer b{color:var(--ink);font-size:1.1rem}
 @media (max-width:980px){.nav{display:none}.plan-pill{display:none}.top-actions{margin-inline-start:auto}}
 @media (max-width:900px){.hero,.calc-grid,.g-grid{grid-template-columns:1fr}.hero{text-align:center}.hero p{margin-inline:auto}.hero .eyebrow{justify-self:center}.cta,.chips{justify-content:center}.hero-ring{order:-1;width:min(78%,320px)}}
 @media (max-width:520px){.res-grid{grid-template-columns:1fr}.section{margin-top:50px}}
+
+/* longer French labels stay on one line */
+html[lang="fr"] .seg button{flex:auto;padding-inline:8px;font-size:.92rem;white-space:nowrap}
+
+/* language menu: the native list sits, invisible, over the round button */
+.lang-pick{position:relative;overflow:hidden}
+.lang-pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.lang-pick select option{color:#0e2620;background:#fff}
+.lang-pick:focus-within{outline:3px solid var(--gold);outline-offset:3px}
