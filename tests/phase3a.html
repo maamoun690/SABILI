@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SABILI - Phase 3A tests</title>
+<style>
+  :root{color-scheme:light dark}
+  body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:auto;padding:20px}
+  li{margin:6px 0} .ok{color:#1d7a5a} .bad{color:#c0392b} .wait{opacity:.6}
+  #summary{font-weight:700;font-size:1.2rem}
+  .verse{border-top:1px solid #8886;padding:14px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .ar{font-size:1.6rem;line-height:2.2} .notes{font-size:.9rem;opacity:.8} .src{font-size:.9rem;margin-top:14px}
+  input,button{font:inherit;padding:8px 12px}
+</style>
+</head>
+<body>
+<h1>Phase 3A tests</h1>
+<p>Uses the live QuranEnc.com API. It does not use Firebase or change any khatma.</p>
+<p id="summary">Running...</p>
+<ol id="results"></ol>
+<h2>Compare with QuranEnc.com</h2>
+<p><label>Hizb <input id="n" type="number" min="1" max="60" value="1"></label> <button id="show">Show first and last verse</button></p>
+<div id="sample"></div>
+<script type="module" src="phase3a.js"></script>
+</body>
+</html>
