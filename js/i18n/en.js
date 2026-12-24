@@ -62,6 +62,9 @@
       "not-approved": "This translation is not enabled in SABILI."
     },
     unknown: "Something went wrong. Try again.",
+    hadith: {
+      eyebrow: "Hadith of the day", open: "Read the hadith and its explanation", hide: "Hide", show: "Show the hadith of the day", arabic: "Arabic text", source: "Source", grade: "Authenticity", explanation: "Explanation", hints: "Lessons", by: "Hadith content provided by", link: "View this hadith on HadeethEnc.com", close: "Close"
+    },
     section: {
       nav: "Quran", eyebrow: "Reading", title: "Read the Quran", all: "Show all 60 hizbs", less: "Show fewer",
       sub: "All 60 hizbs in Arabic with a translation of the meanings, no account needed. Reading here is not recorded in your group's khatma.",
@@ -75,6 +78,7 @@
       meanings: "A translation conveys the meanings of the Quran. It is not the Quran itself.",
       arabic: "The Arabic text also comes from QuranEnc.com, in the Hafs reading. The basmala above a sura is a heading added by SABILI, as in the Mushaf.",
       errors: "If you find an error in a translation, please tell QuranEnc.com through its website.",
+      hadithTitle: "Hadith", hadithBy: "Hadith content provided by", hadithNote: "SABILI shows only sahih or hasan hadiths, with their source and grade, exactly as published.",
       structureTitle: "Hizb boundaries and sura names", structure: "From the Tanzil Quran Metadata, under a Creative Commons Attribution licence (CC BY).",
       fontTitle: "Fonts", font: "A modified and renamed copy of Amiri Quran, under the SIL Open Font License. Noto Nastaliq Urdu and Noto Sans Bengali are used unmodified, under the same licence, for Urdu and Bengali.",
       licence: "Licence text", independent: "SABILI is an independent project. Using this content with permission does not mean that its providers endorse SABILI."

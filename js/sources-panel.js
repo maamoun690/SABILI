@@ -1,6 +1,6 @@
 // SABILI - "Content Sources" panel, opened from the footer. It reads no group or account data.
 import { el } from "./quran/dom.js";
-import { quranEncLogo } from "./quran/sources.js";
+import { hadeethEncLogo, quranEncLogo } from "./quran/sources.js";
 import { readerLang, readerStrings } from "./i18n/reader-strings.js";
 
 const button = document.getElementById("sourcesBtn");
@@ -36,6 +36,10 @@ function open() {
         card(t.quranTitle, [
           quranEncLogo(), el("p", {}, [t.quranBy + " ", el("bdi", {}, [el("strong", { text: "QuranEnc.com" })])]), translations,
           el("p", { text: t.meanings }), el("p", { class: "muted", text: t.arabic }), el("p", { class: "muted", text: t.errors })
+        ]),
+        card(t.hadithTitle, [
+          hadeethEncLogo(), el("p", {}, [t.hadithBy + " ", el("bdi", {}, [el("strong", { text: "HadeethEnc.com" })])]),
+          el("p", { class: "muted", text: t.hadithNote }), link("https://hadeethenc.com", "HadeethEnc.com")
         ]),
         card(t.structureTitle, [el("p", { text: t.structure }), link("https://tanzil.net/docs/Quran_Metadata", "Tanzil.net")]),
         card(t.fontTitle, [el("p", { text: t.font }), link(new URL("../assets/fonts/OFL.txt", import.meta.url).href, t.licence)]),

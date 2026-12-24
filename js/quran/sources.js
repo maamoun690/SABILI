@@ -2,14 +2,17 @@
 import { el } from "./dom.js";
 
 const LOGO_URL = new URL("../../assets/sources/quranenc-logo.svg", import.meta.url).href;
+const HADEETH_LOGO_URL = new URL("../../assets/sources/hadeethenc-logo.webp", import.meta.url).href;
 
 // The original file, only scaled in proportion, on a white plate so it stays readable in dark mode.
 // If the file is missing the plate disappears and the written credit remains.
-export function quranEncLogo() {
+function logo(src, alt) {
   const plate = el("span", { class: "source-logo" });
-  plate.append(el("img", { src: LOGO_URL, alt: "QuranEnc.com", onerror: () => plate.remove() }));
+  plate.append(el("img", { src, alt, onerror: () => plate.remove() }));
   return plate;
 }
+export const quranEncLogo = () => logo(LOGO_URL, "QuranEnc.com");
+export const hadeethEncLogo = () => logo(HADEETH_LOGO_URL, "HadeethEnc.com");
 
 // Published by QuranEnc in English, so these lines are marked as English in every interface language.
 export function attribution(meta, t) {

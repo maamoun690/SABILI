@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>SABILI - Phase 5 test</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  main{max-width:640px;margin:auto;padding:24px 18px 60px;direction:ltr;text-align:left}
+  .box{display:grid;gap:14px;padding:20px;margin-top:18px;border-radius:22px;border:1px solid var(--line);background:var(--card)}
+  .line{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  #n{width:100px} li{margin:6px 0} .ok{color:var(--em3)} .bad{color:#e0564a}
+</style>
+</head>
+<body>
+<main>
+  <h1>Phase 5 test: hadith of the day</h1>
+  <p class="muted">Live HadeethEnc.com content. No Firebase and no khatma data on this page.</p>
+  <div class="box">
+    <h2>1. Today, in every language</h2>
+    <button class="btn btn-gold" id="run">Run the checks</button>
+    <strong id="summary"></strong>
+    <ol id="results"></ol>
+  </div>
+  <div class="box">
+    <h2>2. All hadiths of one language</h2>
+    <p>Reads the whole Qur'an category and counts the grades.</p>
+    <div class="line"><select id="which" aria-label="Language" style="padding:12px;border-radius:14px;background:var(--solid)"></select><button class="btn btn-ghost" id="full">Check</button></div>
+    <strong id="fullResult"></strong>
+    <pre id="grades" style="white-space:pre-wrap"></pre>
+  </div>
+</main>
+<script src="../js/i18n/ar.js"></script>
+<script src="../js/i18n/en.js"></script>
+<script src="../js/i18n/fr.js"></script>
+<script src="../js/i18n/de.js"></script>
+<script src="../js/i18n/es.js"></script>
+<script src="../js/i18n/id.js"></script>
+<script src="../js/i18n/ur.js"></script>
+<script src="../js/i18n/bn.js"></script>
+<script type="module" src="phase5.js"></script>
+</body>
+</html>

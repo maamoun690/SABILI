@@ -64,6 +64,9 @@
       "not-approved": "Terjemahan ini belum diaktifkan di SABILI."
     },
     unknown: "Terjadi kesalahan. Coba lagi.",
+    hadith: {
+      eyebrow: "Hadis hari ini", open: "Baca hadis dan penjelasannya", hide: "Sembunyikan", show: "Tampilkan hadis hari ini", arabic: "Teks Arab", source: "Sumber", grade: "Derajat hadis", explanation: "Penjelasan", hints: "Pelajaran", by: "Konten hadis disediakan oleh", link: "Lihat hadis ini di HadeethEnc.com", close: "Tutup"
+    },
     section: {
       nav: "Al-Qur’an", eyebrow: "Bacaan", title: "Baca Al-Qur’an", all: "Tampilkan semua 60 hizb", less: "Tampilkan lebih sedikit",
       sub: "Seluruh 60 hizb dalam bahasa Arab beserta terjemahan maknanya, tanpa akun. Bacaan di sini tidak dicatat dalam khataman grup Anda.",
@@ -77,6 +80,7 @@
       meanings: "Terjemahan menyampaikan makna Al-Qur’an, bukan Al-Qur’an itu sendiri.",
       arabic: "Teks Arab juga berasal dari QuranEnc.com, menurut riwayat Hafs. Basmalah di awal surah adalah judul yang ditambahkan SABILI, seperti dalam mushaf.",
       errors: "Jika Anda menemukan kesalahan dalam terjemahan, sampaikan kepada QuranEnc.com melalui situsnya.",
+      hadithTitle: "Hadis", hadithBy: "Konten hadis disediakan oleh", hadithNote: "SABILI hanya menampilkan hadis sahih atau hasan, beserta sumber dan derajatnya, persis seperti yang diterbitkan.",
       structureTitle: "Batas hizb dan nama surah", structure: "Dari metadata Al-Qur’an Tanzil, dengan lisensi Creative Commons Atribusi (CC BY).",
       fontTitle: "Fon", font: "Salinan Amiri Quran yang diubah dan diganti namanya, dengan SIL Open Font License. Noto Nastaliq Urdu dan Noto Sans Bengali digunakan tanpa perubahan, dengan lisensi yang sama, untuk bahasa Urdu dan Bengali.",
       licence: "Teks lisensi", independent: "SABILI adalah proyek independen. Penggunaan konten ini dengan izin tidak berarti penyedianya mendukung SABILI."

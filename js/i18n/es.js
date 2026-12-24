@@ -65,6 +65,9 @@
       "not-approved": "Esta traducción no está activada en SABILI."
     },
     unknown: "Algo salió mal. Inténtalo de nuevo.",
+    hadith: {
+      eyebrow: "Hadiz del día", open: "Leer el hadiz y su explicación", hide: "Ocultar", show: "Mostrar el hadiz del día", arabic: "Texto árabe", source: "Fuente", grade: "Autenticidad", explanation: "Explicación", hints: "Enseñanzas", by: "Contenido de los hadices proporcionado por", link: "Ver este hadiz en HadeethEnc.com", close: "Cerrar"
+    },
     section: {
       nav: "Corán", eyebrow: "Lectura", title: "Leer el Corán", all: "Mostrar los 60 hizbs", less: "Mostrar menos",
       sub: "Los 60 hizbs en árabe con una traducción de los significados, sin necesidad de cuenta. Lo que leas aquí no se registra en la khatma de tu grupo.",
@@ -78,6 +81,7 @@
       meanings: "Una traducción transmite los significados del Corán. No es el Corán en sí.",
       arabic: "El texto árabe también procede de QuranEnc.com, según la lectura de Hafs. La basmala que aparece sobre una sura es un encabezado añadido por SABILI, como en el Mushaf.",
       errors: "Si encuentras un error en una traducción, comunícalo a QuranEnc.com a través de su sitio web.",
+      hadithTitle: "Hadices", hadithBy: "Contenido de los hadices proporcionado por", hadithNote: "SABILI solo muestra hadices sahih o hasan, con su fuente y su grado, tal como fueron publicados.",
       structureTitle: "Límites de los hizbs y nombres de las suras", structure: "De los metadatos del Corán de Tanzil, con licencia Creative Commons de Atribución (CC BY).",
       fontTitle: "Fuentes tipográficas", font: "Una copia modificada y renombrada de Amiri Quran, con la licencia SIL Open Font License. Noto Nastaliq Urdu y Noto Sans Bengali se usan sin cambios, con la misma licencia, para el urdu y el bengalí.",
       licence: "Texto de la licencia", independent: "SABILI es un proyecto independiente. Usar este contenido con autorización no significa que sus proveedores respalden SABILI."

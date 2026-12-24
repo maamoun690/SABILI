@@ -1,0 +1,26 @@
+/* SABILI - "Hadith of the day". Uses the colors defined in style.css. */
+.hadith-section{margin-top:40px}
+.hadith-card{display:grid;gap:16px}
+.hadith-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hadith-hide{min-height:44px;padding:0 12px;border:0;background:none;color:var(--muted);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.hadith-title{font-size:clamp(1.15rem,2.6vw,1.45rem);font-weight:700;line-height:1.8;overflow-wrap:break-word}
+.hadith-facts{display:flex;flex-wrap:wrap;gap:8px}
+.hadith-facts div{padding:8px 14px;border-radius:14px;background:rgba(216,162,58,.13);font-size:.9rem;line-height:1.6}
+.hadith-facts dt{display:inline;font-weight:700;color:var(--gold-d)}
+.hadith-facts dt::after{content:": "}
+html[lang="fr"] .hadith-facts dt::after{content:"\00a0: "}
+.hadith-facts dd{display:inline;margin:0}
+.hadith-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.hadith-bottom .btn{white-space:normal}
+.hadith-credit{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:.88rem;color:var(--muted)}
+.hadith-credit a,.hadith-link{font-weight:700;color:var(--gold-d);text-decoration:underline;text-underline-offset:4px}
+.hadith-credit a{display:inline-block;padding:10px 0}
+.hadith-link{display:inline-flex;align-items:center;min-height:44px}
+.hadith-credit .source-logo,.sources .source-logo{display:inline-flex;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid rgba(14,38,32,.12)}
+.hadith-credit .source-logo img{display:block;height:36px;width:auto;max-width:100%;object-fit:contain}
+.hadith-full{gap:18px}
+.hadith-full section{display:grid;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.hadith-full h3{font-size:1.05rem;color:var(--gold-d)}
+.hadith-text{line-height:1.95;white-space:pre-line;overflow-wrap:break-word}
+.hadith-main{font-size:1.1rem;font-weight:600}
+.hadith-full ul{display:grid;gap:8px;padding-inline-start:22px}

@@ -64,6 +64,9 @@
       "not-approved": "Diese Übersetzung ist in SABILI nicht freigegeben."
     },
     unknown: "Etwas ist schiefgelaufen. Versuche es erneut.",
+    hadith: {
+      eyebrow: "Hadith des Tages", open: "Hadith und Erklärung lesen", hide: "Ausblenden", show: "Hadith des Tages anzeigen", arabic: "Arabischer Text", source: "Quelle", grade: "Authentizität", explanation: "Erklärung", hints: "Lehren", by: "Hadith-Inhalte bereitgestellt von", link: "Diesen Hadith auf HadeethEnc.com ansehen", close: "Schließen"
+    },
     section: {
       nav: "Koran", eyebrow: "Lesen", title: "Den Koran lesen", all: "Alle 60 Hizb anzeigen", less: "Weniger anzeigen",
       sub: "Alle 60 Hizb auf Arabisch mit einer Übersetzung der Bedeutung, ohne Konto. Was du hier liest, wird nicht in der Khatma deiner Gruppe gezählt.",
@@ -77,6 +80,7 @@
       meanings: "Eine Übersetzung gibt die Bedeutung des Korans wieder. Sie ist nicht der Koran selbst.",
       arabic: "Auch der arabische Text stammt von QuranEnc.com, in der Lesart nach Hafs. Die Basmala über einer Sure ist eine von SABILI ergänzte Überschrift, wie im Mushaf.",
       errors: "Wenn du einen Fehler in einer Übersetzung findest, melde ihn bitte QuranEnc.com über deren Website.",
+      hadithTitle: "Hadithe", hadithBy: "Hadith-Inhalte bereitgestellt von", hadithNote: "SABILI zeigt nur Hadithe, die als sahih oder hasan eingestuft sind, mit Quelle und Einstufung, genau wie veröffentlicht.",
       structureTitle: "Hizb-Grenzen und Surennamen", structure: "Aus den Koran-Metadaten von Tanzil, unter einer Creative-Commons-Lizenz mit Namensnennung (CC BY).",
       fontTitle: "Schriften", font: "Eine geänderte und umbenannte Kopie von Amiri Quran unter der SIL Open Font License. Noto Nastaliq Urdu und Noto Sans Bengali werden unverändert unter derselben Lizenz für Urdu und Bengalisch verwendet.",
       licence: "Lizenztext", independent: "SABILI ist ein unabhängiges Projekt. Dass diese Inhalte mit Genehmigung verwendet werden, bedeutet nicht, dass ihre Anbieter SABILI unterstützen oder empfehlen."

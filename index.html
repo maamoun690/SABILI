@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/sources.css">
   <link rel="stylesheet" href="css/quran-section.css">
+  <link rel="stylesheet" href="css/hadith.css">
 </head>
 <body>
   <div class="aurora" aria-hidden="true"></div>
@@ -97,10 +98,12 @@
       <div id="gRoot"></div>
     </section>
 
+    <section class="hadith-section" id="hadith" hidden></section>
+
     <section class="section reveal" id="quran"></section>
   </main>
 
-  <footer><b>سبيلي | SABILI</b><span data-k="footer"></span><button type="button" class="sources-link" id="sourcesBtn" hidden></button><small>© <span id="year"></span> SABILI</small></footer>
+  <footer><b>سبيلي | SABILI</b><span data-k="footer"></span><button type="button" class="sources-link" id="sourcesBtn" hidden></button><button type="button" class="sources-link" id="hadithShow" hidden></button><small>© <span id="year"></span> SABILI</small></footer>
 
   <dialog id="authDialog" class="modal">
     <div class="modal-card">
@@ -132,5 +135,6 @@
   <script type="module" src="js/groups.js"></script>
   <script type="module" src="js/sources-panel.js"></script>
   <script type="module" src="js/quran-section.js"></script>
+  <script type="module" src="js/hadith/card.js"></script>
 </body>
 </html>
