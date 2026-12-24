@@ -21,7 +21,19 @@ const STRINGS = {
       "not-found": "هذا المحتوى غير متوفر في QuranEnc.com حالياً.",
       "not-approved": "هذه الترجمة غير مفعّلة في سبيلي."
     },
-    unknown: "حدث خطأ غير متوقع. أعد المحاولة."
+    unknown: "حدث خطأ غير متوقع. أعد المحاولة.",
+    panel: {
+      title: "مصادر المحتوى", close: "إغلاق", loading: "جارٍ التحميل…", version: "الإصدار", open: "فتح الترجمة في QuranEnc.com",
+      intro: "يعرض سبيلي ترجمات معاني القرآن كما نشرها أصحابها، دون أي تعديل، ومجاناً لكل المستخدمين.",
+      quranTitle: "القرآن وترجمات معانيه", quranBy: "ترجمة معاني القرآن مقدَّمة من",
+      unavailable: "تعذّر جلب اسم الترجمة وإصدارها. تحقق من الإنترنت ثم أعد فتح هذه الصفحة.",
+      meanings: "الترجمة تنقل معاني القرآن، وليست هي القرآن نفسه.",
+      arabic: "النص العربي من QuranEnc.com أيضاً، برواية حفص. البسملة في أول السورة عنوان يضيفه سبيلي كما في المصحف.",
+      errors: "إن وجدت خطأ في ترجمة، فأبلغ QuranEnc.com عبر موقعه.",
+      structureTitle: "حدود الأحزاب وأسماء السور", structure: "من بيانات Tanzil الوصفية للقرآن، برخصة المشاع الإبداعي (CC BY).",
+      fontTitle: "الخط القرآني", font: "نسخة معدّلة ومعاد تسميتها من خط Amiri Quran، برخصة SIL Open Font License.",
+      licence: "نص الرخصة", independent: "سبيلي مشروع مستقل. استعمال هذا المحتوى بإذن أصحابه لا يعني أنهم يتبنّون سبيلي أو يعتمدونه."
+    }
   },
   en: {
     hizb: (n) => `Hizb ${n}`, close: "Close reader", settings: "Reading settings", done: "Done",
@@ -44,7 +56,19 @@ const STRINGS = {
       "not-found": "This content is not available on QuranEnc.com right now.",
       "not-approved": "This translation is not enabled in SABILI."
     },
-    unknown: "Something went wrong. Try again."
+    unknown: "Something went wrong. Try again.",
+    panel: {
+      title: "Content Sources", close: "Close", loading: "Loading…", version: "Version", open: "Open this translation on QuranEnc.com",
+      intro: "SABILI shows Quran translations exactly as published, without changes, and free for every user.",
+      quranTitle: "Quran and translations", quranBy: "Quran translations provided by",
+      unavailable: "The translation's name and version could not be loaded. Check your connection and open this page again.",
+      meanings: "A translation conveys the meanings of the Quran. It is not the Quran itself.",
+      arabic: "The Arabic text also comes from QuranEnc.com, in the Hafs reading. The basmala above a sura is a heading added by SABILI, as in the Mushaf.",
+      errors: "If you find an error in a translation, please tell QuranEnc.com through its website.",
+      structureTitle: "Hizb boundaries and sura names", structure: "From the Tanzil Quran Metadata, under a Creative Commons Attribution licence (CC BY).",
+      fontTitle: "Quran font", font: "A modified and renamed copy of Amiri Quran, under the SIL Open Font License.",
+      licence: "Licence text", independent: "SABILI is an independent project. Using this content with permission does not mean that its providers endorse SABILI."
+    }
   }
 };
 export const readerLang = () => (document.documentElement.lang === "en" ? "en" : "ar");

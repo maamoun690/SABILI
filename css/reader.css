@@ -51,6 +51,8 @@ html.qr-open{overflow:hidden}
 
 /* source */
 .qr-source{margin-top:34px;padding:20px;border-radius:20px;border:1px solid var(--line);background:var(--card);display:grid;gap:8px;font-size:.92rem;line-height:1.7}
+.source-logo{justify-self:start;display:inline-flex;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid rgba(14,38,32,.12)}
+.source-logo img{display:block;height:44px;width:auto;max-width:100%;object-fit:contain}
 .qr-source-en{text-align:start}
 .qr-faint{color:var(--muted);font-size:.84rem}
 .qr-link{justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--gold-d);text-decoration:underline;text-underline-offset:4px}

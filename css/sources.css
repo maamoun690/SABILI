@@ -1,0 +1,14 @@
+/* SABILI - Content Sources panel. Uses the colors defined in style.css. */
+.sources-link{min-height:44px;padding:0 14px;border:0;background:none;color:var(--gold-d);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+dialog.modal.sources{width:min(560px,94vw)}
+.sources .modal-card{padding:0;gap:0;overflow:hidden}
+.sources .modal-card::before{display:none}
+.sources-scroll{display:grid;gap:14px;max-height:min(76vh,740px);max-height:min(76dvh,740px);overflow-y:auto;overscroll-behavior:contain;padding:20px}
+.sources h2{padding:18px 60px;border-bottom:1px solid var(--line)}
+.sources .close{width:44px;height:44px;top:12px}
+.sources-card{display:grid;gap:8px;padding:18px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:.94rem}
+.sources-card h3{font-size:1.05rem}
+.sources-card a{justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--gold-d);text-decoration:underline;text-underline-offset:4px}
+.sources-item{padding:12px 14px;border-radius:14px;background:rgba(216,162,58,.12)}
+.sources .source-logo{justify-self:start;display:inline-flex;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid rgba(14,38,32,.12)}
+.sources .source-logo img{display:block;height:44px;width:auto;max-width:100%;object-fit:contain}
