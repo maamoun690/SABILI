@@ -22,6 +22,11 @@ const STRINGS = {
       "not-approved": "هذه الترجمة غير مفعّلة في سبيلي."
     },
     unknown: "حدث خطأ غير متوقع. أعد المحاولة.",
+    section: {
+      nav: "القرآن", eyebrow: "القراءة", title: "اقرأ القرآن", all: "عرض كل الأحزاب", less: "عرض أقل",
+      sub: "ستون حزباً بالنص العربي مع ترجمة معانيه، دون الحاجة إلى حساب. القراءة هنا لا تُسجَّل في ختمة مجموعتك.",
+      failed: "تعذّر فتح صفحة القراءة. تحقق من الإنترنت ثم أعد المحاولة."
+    },
     panel: {
       title: "مصادر المحتوى", close: "إغلاق", loading: "جارٍ التحميل…", version: "الإصدار", open: "فتح الترجمة في QuranEnc.com",
       intro: "يعرض سبيلي ترجمات معاني القرآن كما نشرها أصحابها، دون أي تعديل، ومجاناً لكل المستخدمين.",
@@ -57,6 +62,11 @@ const STRINGS = {
       "not-approved": "This translation is not enabled in SABILI."
     },
     unknown: "Something went wrong. Try again.",
+    section: {
+      nav: "Quran", eyebrow: "Reading", title: "Read the Quran", all: "Show all 60 hizbs", less: "Show fewer",
+      sub: "All 60 hizbs in Arabic with a translation of the meanings, no account needed. Reading here is not recorded in your group's khatma.",
+      failed: "The reader could not open. Check your connection and try again."
+    },
     panel: {
       title: "Content Sources", close: "Close", loading: "Loading…", version: "Version", open: "Open this translation on QuranEnc.com",
       intro: "SABILI shows Quran translations exactly as published, without changes, and free for every user.",

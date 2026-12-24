@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/sources.css">
+  <link rel="stylesheet" href="css/quran-section.css">
 </head>
 <body>
   <div class="aurora" aria-hidden="true"></div>
@@ -18,7 +19,7 @@
   <header class="topbar" id="top">
     <a class="brand" href="#top"><span class="brand-mark">س</span><span class="brand-text"><b>سبيلي</b><small>SABILI</small></span></a>
     <nav class="nav">
-      <a href="#calc" data-k="navCalc"></a><a href="#options" data-k="navOpt"></a><a href="#groups" data-k="navGroups"></a>
+      <a href="#calc" data-k="navCalc"></a><a href="#options" data-k="navOpt"></a><a href="#groups" data-k="navGroups"></a><a href="#quran" id="quranNav" hidden></a>
     </nav>
     <div class="plan-pill" id="planPill" title="Plan"></div>
     <div class="top-actions">
@@ -95,6 +96,8 @@
       <div class="section-head"><span class="eyebrow" data-k="gEyebrow"></span><h2 data-k="gTitle"></h2><p class="muted" data-k="gSub"></p></div>
       <div id="gRoot"></div>
     </section>
+
+    <section class="section reveal" id="quran"></section>
   </main>
 
   <footer><b>سبيلي | SABILI</b><span data-k="footer"></span><button type="button" class="sources-link" id="sourcesBtn" hidden></button><small>© <span id="year"></span> SABILI</small></footer>
@@ -120,5 +123,6 @@
   <script src="js/app.js"></script>
   <script type="module" src="js/groups.js"></script>
   <script type="module" src="js/sources-panel.js"></script>
+  <script type="module" src="js/quran-section.js"></script>
 </body>
 </html>

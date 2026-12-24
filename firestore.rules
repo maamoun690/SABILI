@@ -13,6 +13,9 @@ service cloud.firestore {
         && request.resource.data.perPeriod >= 1 && request.resource.data.perPeriod <= 60
         && request.resource.data.period in ['day', 'week'];
 
+      // only the member who created the group can delete it
+      allow delete: if request.auth != null && request.auth.uid == resource.data.owner;
+
       allow update: if request.auth != null && (
         // owner starts the khatma once the group is full
         (request.auth.uid == resource.data.owner

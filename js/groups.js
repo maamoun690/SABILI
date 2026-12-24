@@ -9,7 +9,7 @@ try {
   fb = { auth: cfg.auth, db: cfg.db, A: await import(AUTH), F: await import(FS) };
 } catch (e) { console.warn("Firebase unavailable:", e); }
 
-let user = null, groups = [], cur = null, viewP = null, mode = "login", unsub = null, ready = !fb;
+let user = null, groups = [], cur = null, viewP = null, mode = "login", unsub = null, ready = !fb, creating = false;
 let pendingJoin = S.hash().get("join") || "";
 
 const G = {
@@ -17,6 +17,8 @@ const G = {
     lockT: "المجموعات للأعضاء", lockP: "سجّل دخولك لإنشاء مجموعة أو الانضمام إلى مجموعة أصدقائك.", createT: "إنشاء مجموعة", gname: "اسم المجموعة", create: "إنشاء المجموعة",
     or: "أو", joinT: "الانضمام برمز", join: "انضمام", none: "لا توجد مجموعة بعد. أنشئ واحدة أو انضم برمز الدعوة.", wait: "في انتظار اكتمال الأعضاء", ready: "اكتمل العدد، يمكنك بدء الختمة",
     start: "ابدأ الختمة", members: "أعضاء", code: "الرمز", copyInv: "نسخ رابط الدعوة", done: "أنجزتم", hizb: "الأحزاب", prev: "السابق", next: "التالي", you: "أنت", read: "قراءة", readErr: "تعذّر فتح صفحة القراءة. متابعة الختمة تعمل كالمعتاد.",
+    needName: "اكتب اسماً للمجموعة أولاً", creating: "جارٍ الإنشاء…", del: "حذف المجموعة", delT: (n) => `حذف «${n}»؟`, cancel: "إلغاء", delNow: "حذف نهائي", deleting: "جارٍ الحذف…", deleted: "تم حذف المجموعة ✓",
+    delP: (m, d) => `سيُحذف تقدّم الختمة (${d} من ${TOTAL}) ${m > 1 ? "عند جميع الأعضاء" : ""} نهائياً، ولا يمكن التراجع.`,
     plan: (n, k, p) => `الخطة: ${S.T("ppl")(n)} — ${S.T("hz")(k)} لكل شخص ${S.T("per")(p)}`,
     doneT: (d) => `أنجزتم ${d} من ${TOTAL} حزباً`, rng: (a, b) => (a === b ? `الحزب ${a}` : `الأحزاب من ${a} إلى ${b}`), period: (p) => (p === "day" ? "اليوم" : "الأسبوع"), created: "تم إنشاء المجموعة ✓", joined: "تم الانضمام ✓",
     errs: { "auth/email-already-in-use": "البريد مستخدم من قبل", "auth/invalid-credential": "البريد أو كلمة المرور غير صحيحة", "auth/invalid-email": "بريد غير صالح", "auth/weak-password": "كلمة المرور ضعيفة", "auth/operation-not-allowed": "فعّل Email/Password في Firebase", "permission-denied": "قواعد Firestore ترفض العملية، انشر القواعد الجديدة", "auth/network-request-failed": "تحقق من الاتصال بالإنترنت" },
@@ -25,6 +27,8 @@ const G = {
     lockT: "Groups are for members", lockP: "Log in to create a group or join your friends' group.", createT: "Create a group", gname: "Group name", create: "Create group",
     or: "or", joinT: "Join with a code", join: "Join", none: "No group yet. Create one or join with an invite code.", wait: "Waiting for all members", ready: "Group is full, you can start the khatma",
     start: "Start the khatma", members: "members", code: "Code", copyInv: "Copy invite link", done: "Done", hizb: "Hizb", prev: "Previous", next: "Next", you: "You", read: "Read", readErr: "The reader could not open. Your khatma tracking still works.",
+    needName: "Enter a group name first", creating: "Creating…", del: "Delete group", delT: (n) => `Delete “${n}”?`, cancel: "Cancel", delNow: "Delete permanently", deleting: "Deleting…", deleted: "Group deleted ✓",
+    delP: (m, d) => `The khatma progress (${d} of ${TOTAL}) will be deleted permanently${m > 1 ? " for all members" : ""}. This cannot be undone.`,
     plan: (n, k, p) => `Plan: ${S.T("ppl")(n)}, ${S.T("hz")(k)} each ${S.T("per")(p)}`,
     doneT: (d) => `Done ${d} of ${TOTAL} hizb`, rng: (a, b) => (a === b ? `Hizb ${a}` : `Hizb ${a}–${b}`), period: (p) => (p === "day" ? "Day" : "Week"), created: "Group created ✓", joined: "Joined ✓",
     errs: { "auth/email-already-in-use": "Email already in use", "auth/invalid-credential": "Wrong email or password", "auth/invalid-email": "Invalid email", "auth/weak-password": "Weak password", "auth/operation-not-allowed": "Enable Email/Password in Firebase", "permission-denied": "Firestore rules denied this - publish the new rules", "auth/network-request-failed": "Check your internet connection" },
@@ -88,7 +92,7 @@ function renderSide() {
   const s = $("gSide"); if (!s) return;
   const p = S.plan();
   s.innerHTML = `<div class="form-stack"><h3>${t().createT}</h3><div class="plan-line" id="gPlan">${t().plan(p.n, p.k, p.p)}</div>
-    <input id="gName" maxlength="40" placeholder="${t().gname}"><button class="btn btn-em full" data-act="create">${t().create}</button>
+    <input id="gName" maxlength="40" required aria-label="${t().gname}" placeholder="${t().gname}" autocomplete="off"><button class="btn btn-em full" data-act="create" ${creating ? "disabled" : ""}>${creating ? t().creating : t().create}</button>
     <div class="divider">${t().or}</div><h3>${t().joinT}</h3>
     <input id="gCode" placeholder="SABILI-XXXXXX" value="${esc(pendingJoin)}"><button class="btn btn-ghost full" data-act="join">${t().join}</button></div>`;
 }
@@ -113,7 +117,7 @@ function renderMain() {
     <div class="progress-meta"><strong>${L.doneT(doneN)}</strong><span>${pct}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
     <div class="cta" style="margin-top:14px"><button class="btn btn-ghost sm" data-act="copyInv">${L.copyInv}</button>${!started && full && g.owner === user.uid ? `<button class="btn btn-gold sm" data-act="start">${L.start}</button>` : ""}</div>
     ${started ? `<div class="nav-p"><button class="btn btn-ghost sm" data-act="prevP" ${vp <= 1 ? "disabled" : ""}>${L.prev}</button><b>${L.period(g.period)} ${vp} / ${periods}</b><button class="btn btn-ghost sm" data-act="nextP" ${vp >= periods ? "disabled" : ""}>${L.next}</button></div>` : `<p class="hint" style="margin-top:12px">${full ? L.ready : L.wait}</p>`}
-    <div class="members">${cards}</div></div>`;
+    <div class="members">${cards}</div>${g.owner === user.uid ? `<div class="cta" style="margin-top:18px"><button class="btn btn-ghost sm" style="min-height:44px" data-act="delGroup">${L.del}</button></div>` : ""}</div>`;
 }
 
 function watchGroups() {
@@ -159,6 +163,48 @@ async function openHizb(h) {
   try { await reader.openReader(h, { tracking, onClose }); } catch (x) { console.error(x); S.toast(t().readErr, true); }
 }
 
+// ---------- delete a group (owner only, after confirmation) ----------
+function askDelete(code) {
+  const L = t(), g = groups.find((x) => x.code === code);
+  if (!g || g.owner !== user.uid) return;
+  const d = document.createElement("dialog");
+  d.className = "modal"; d.setAttribute("aria-labelledby", "delTitle");
+  d.innerHTML = `<div class="modal-card"><h2 id="delTitle">${esc(L.delT(g.name))}</h2>
+    <p class="muted"><bdi dir="ltr">${esc(code)}</bdi></p><p>${L.delP(g.members.length, Object.keys(g.done || {}).length)}</p>
+    <button class="btn btn-gold full" id="delCancel" autofocus>${L.cancel}</button>
+    <button class="btn full" id="delNow" style="background:#a32638;color:#fff">${L.delNow}</button><p class="hint" id="delMsg" role="status"></p></div>`;
+  document.body.append(d);
+  const now = d.querySelector("#delNow"), msg = d.querySelector("#delMsg");
+  d.addEventListener("close", () => d.remove());
+  d.querySelector("#delCancel").onclick = () => d.close();
+  now.onclick = async () => {
+    now.disabled = true; msg.textContent = L.deleting;
+    try {
+      await fb.F.deleteDoc(fb.F.doc(fb.db, "groups", code));
+      d.close(); S.toast(L.deleted);
+    } catch (x) { console.error(x); msg.textContent = errText(x); now.disabled = false; }
+  };
+  d.showModal();
+}
+
+// One group per tap: the button stays off until Firestore has answered.
+async function createGroup(L) {
+  if (creating) return;
+  const input = $("gName"), name = input.value.trim();
+  if (!name) { S.toast(L.needName, true); input.focus(); return; }
+  const p = S.plan(), { doc, setDoc, serverTimestamp } = fb.F;
+  const code = "SABILI-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+  const busy = (on) => { creating = on; const b = document.querySelector('[data-act="create"]'); if (b) { b.disabled = on; b.textContent = on ? t().creating : t().create; } };
+  busy(true);
+  try {
+    await setDoc(doc(fb.db, "groups", code), { name, owner: user.uid, capacity: p.n, perPeriod: p.k, period: p.p,
+      members: [user.uid], names: { [user.uid]: uname(user) }, started: false, startDate: 0, done: {}, createdAt: serverTimestamp() });
+    cur = code; viewP = null; renderMain();
+    const again = $("gName"); if (again) again.value = "";
+    S.toast(L.created);
+  } finally { busy(false); }
+}
+
 // ---------- actions ----------
 document.addEventListener("click", async (e) => {
   const menu = $("menu"); if (menu && !e.target.closest(".account")) menu.hidden = true;
@@ -174,11 +220,9 @@ document.addEventListener("click", async (e) => {
     else if (a === "nextP") { viewP = (viewP ?? 1) + 1; renderMain(); }
     else if (a === "copyInv") { await navigator.clipboard.writeText(`${location.origin}${location.pathname}#join=${cur}`); S.toast(S.T("copied")); }
     else if (a === "create") {
-      const p = S.plan(), { doc, setDoc, serverTimestamp } = fb.F;
-      const code = "SABILI-" + Math.random().toString(36).slice(2, 8).toUpperCase();
-      await setDoc(doc(fb.db, "groups", code), { name: $("gName").value.trim() || (S.lang() === "ar" ? "مجموعتي" : "My group"), owner: user.uid, capacity: p.n, perPeriod: p.k, period: p.p,
-        members: [user.uid], names: { [user.uid]: uname(user) }, started: false, startDate: 0, done: {}, createdAt: serverTimestamp() });
-      cur = code; viewP = null; $("gName").value = ""; S.toast(L.created);
+      await createGroup(L);
+    } else if (a === "delGroup") {
+      askDelete(cur);
     } else if (a === "join") {
       const code = $("gCode").value.trim().toUpperCase(); if (!code) return;
       const { doc, getDoc, updateDoc, arrayUnion } = fb.F, ref = doc(fb.db, "groups", code), snap = await getDoc(ref);
