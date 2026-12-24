@@ -2,14 +2,16 @@
 // Reading never marks a hizb as completed. When a group opens the reader it can pass "tracking";
 // tracking.setDone() is called in one place only: the member's own tap on the button (see completion.js).
 import { getHizb } from "./hizb.js";
-import { loadHizb } from "./api.js";
+import { loadHizb, catalog, LANGUAGES, APPROVED } from "./api.js";
 import { el } from "./dom.js";
 import { attribution } from "./sources.js";
 import { completionPanel } from "./completion.js";
-import { getPrefs, setPref, getPlace, setPlace, LIMITS } from "./prefs.js";
+import { currentTranslation, getPrefs, setPref, getPlace, setPlace, LIMITS } from "./prefs.js";
 import { readerLang, readerStrings } from "../i18n/reader-strings.js";
 
 const BASMALA = "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ"; // same characters as QuranEnc's verse 1:1
+// Scripts that need their own reading font, with a sample used to load it.
+const OWN_FONTS = { ur: ["Noto Nastaliq Urdu", "اردو"], bn: ["Noto Sans Bengali", "বাংলা"] };
 const CSS_URL = new URL("../../css/reader.css", import.meta.url).href;
 const NAMES_URL = new URL("../../data/sura-names.json", import.meta.url);
 
@@ -106,8 +108,12 @@ function finishClose() {
 }
 
 // ---------- content ----------
-async function load(v) {
-  const { t } = v;
+async function load(v, { announce = true } = {}) {
+  const { t } = v, key = currentTranslation(v.lang), run = (v.run = (v.run || 0) + 1);
+  const stale = () => v.closed || v.run !== run; // closed, or another translation was picked meanwhile
+  if (v.panel) { v.panel.stop(); v.panel = null; }
+  v.credit.replaceChildren();
+  v.current.textContent = LANGUAGES.find((l) => l.code === APPROVED[key]).name;
   const status = el("p", { role: "status", text: t.loading });
   v.ready = false;
   v.body.replaceChildren(el("div", { class: "qr-page" }, [
@@ -115,9 +121,9 @@ async function load(v) {
   ]));
   let data;
   try {
-    data = await loadHizb(getPrefs().translation, v.hizb, (a, b) => { if (b > 2) status.textContent = t.loadingPart(a, b); });
+    data = await loadHizb(key, v.hizb, (a, b) => { if (b > 2) status.textContent = t.loadingPart(a, b); });
   } catch (e) {
-    if (v.closed) return;
+    if (stale()) return;
     console.error(e);
     v.body.replaceChildren(el("div", { class: "qr-page" }, [
       el("div", { class: "qr-message", role: "alert" }, [
@@ -127,27 +133,28 @@ async function load(v) {
     ]));
     return;
   }
-  if (v.closed) return;
+  if (stale()) return;
+  const own = OWN_FONTS[data.translation.language];
   // Wait briefly for the fonts, so the text does not jump after the reading position is restored.
   await Promise.race([
-    Promise.all([document.fonts.load('30px "SABILI Quran"', BASMALA), document.fonts.load("18px Inter", "é")]).catch(() => {}),
+    Promise.all([document.fonts.load('30px "SABILI Quran"', BASMALA), own ? document.fonts.load(`18px "${own[0]}"`, own[1]) : document.fonts.load("18px Inter", "é")]).catch(() => {}),
     new Promise((r) => setTimeout(r, 2500))
   ]);
-  if (v.closed) return;
+  if (stale()) return;
 
   const page = el("div", { class: "qr-page" });
   if (data.outdated) page.append(el("p", { class: "qr-note", text: t.outdated(data.translation.version) }));
   for (const part of data.parts) page.append(suraSection(v, part, data.translation));
-  if (v.panel) v.panel.stop();
   v.panel = v.tracking && data.complete ? completionPanel(v.tracking, t) : null;
   if (v.panel) page.append(v.panel.node);
   page.append(attribution(data.translation, t));
   v.body.replaceChildren(page);
   const m = data.translation;
+  v.current.textContent = m.title;
   v.credit.replaceChildren(el("bdi", { lang: "en", dir: "ltr", text: `${m.title} · ${m.source} · v${m.version}` }), el("br"), t.hafs);
   v.verses = [...page.querySelectorAll(".qr-verse")];
   v.ready = true;
-  resume(v);
+  resume(v, announce);
   onScroll();
 }
 
@@ -222,10 +229,11 @@ function savePlace() {
 
 const scrollToVerse = (v, node) => { v.body.scrollTop += node.getBoundingClientRect().top - v.body.getBoundingClientRect().top - 12; };
 
-function resume(v) {
+function resume(v, announce) {
   const key = getPlace(v.hizb), node = key && v.verses.find((x) => x.dataset.key === key);
   if (!node) { v.body.scrollTop = 0; return; }
   scrollToVerse(v, node);
+  if (!announce) return;
   const pill = el("div", { class: "qr-resume", role: "status" }, [
     el("span", { text: v.t.resumed(key) }),
     el("button", { type: "button", text: v.t.fromStart, onclick: () => { v.body.scrollTop = 0; pill.remove(); v.body.focus({ preventScroll: true }); } })
@@ -271,18 +279,59 @@ function buildSheet(v) {
     refresh();
     return el("div", { class: "qr-row" }, [el("span", { text: label }), el("div", { class: "qr-step" }, [less, out, more])]);
   };
-  const panel = el("div", { class: "qr-sheet", role: "group", "aria-label": t.settings }, [
+  v.current = el("bdi", { lang: "en" });
+  v.main = el("div", { class: "qr-sheet-page" }, [
     el("div", { class: "qr-row" }, [el("strong", { text: t.settings }), el("button", { type: "button", class: "qr-main", text: t.done, onclick: () => toggleSheet(false) })]),
+    el("button", { type: "button", class: "qr-row qr-choose", onclick: () => openPicker(v) }, [el("span", { text: t.translation }), el("span", { class: "qr-current" }, [v.current])]),
     el("label", { class: "qr-row" }, [el("span", { text: t.showArabic }), toggle]),
     stepper("arabicSize", t.arabicSize), stepper("textSize", t.textSize),
     (v.credit = el("p", { class: "qr-faint qr-credit" }))
   ]);
+  v.picker = el("div", { class: "qr-sheet-page", hidden: true });
+  const panel = el("div", { class: "qr-sheet", role: "group", "aria-label": t.settings }, [v.main, v.picker]);
   return el("div", { class: "qr-veil", hidden: true, onclick: (e) => { if (e.target === e.currentTarget) toggleSheet(false); } }, [panel]);
+}
+
+// ---------- translation picker ----------
+async function openPicker(v) {
+  const { t } = v, selected = currentTranslation(v.lang);
+  const back = el("button", { type: "button", class: "qr-main", text: t.back, onclick: () => showMain(v) });
+  const list = el("div", { class: "qr-picker", tabindex: "0", role: "region", "aria-label": t.choose }, [el("p", { class: "qr-faint", role: "status", text: t.loadingList })]);
+  v.picker.replaceChildren(el("div", { class: "qr-row" }, [el("strong", { text: t.choose }), back]), list);
+  v.main.hidden = true; v.picker.hidden = false;
+  back.focus({ preventScroll: true });
+  let data;
+  try { data = await catalog(); } catch (e) { console.error(e); data = { languages: [], missing: 1 }; }
+  if (v.closed || !list.isConnected) return;
+  const option = (m) => el("button", { type: "button", class: "qr-option", "aria-pressed": String(m.key === selected), onclick: () => pick(v, m.key) }, [
+    // Published by QuranEnc in English
+    el("span", { lang: "en", dir: "ltr" }, [el("strong", { text: m.title }), el("small", { text: `${m.description} · v${m.version}` })])
+  ]);
+  list.replaceChildren(
+    ...data.languages.map((l) => el("section", {}, [el("h3", { lang: l.code, text: l.name }), ...l.items.map(option)])),
+    data.missing ? el("p", { class: "qr-faint", text: t.someMissing }) : el("p", { class: "qr-faint", text: t.pickNote })
+  );
+  const on = list.querySelector('[aria-pressed="true"]');
+  if (on) list.scrollTop = on.offsetTop - list.offsetTop - 60;
+}
+
+function showMain(v) {
+  v.picker.hidden = true; v.picker.replaceChildren(); v.main.hidden = false;
+  v.main.querySelector(".qr-choose").focus({ preventScroll: true });
+}
+
+function pick(v, key) {
+  const same = key === currentTranslation(v.lang);
+  savePlace(); // stay on the same verse in the new translation
+  setPref("chosen", key);
+  toggleSheet(false);
+  if (!same || !v.ready) load(v, { announce: false });
 }
 
 function toggleSheet(open) {
   const v = view;
   if (!v) return;
+  if (!v.picker.hidden) { v.picker.hidden = true; v.picker.replaceChildren(); v.main.hidden = false; }
   v.sheet.hidden = !open;
   v.gear.setAttribute("aria-expanded", String(open));
   (open ? v.sheet.querySelector("input") : v.gear).focus({ preventScroll: true });

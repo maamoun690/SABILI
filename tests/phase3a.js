@@ -78,7 +78,7 @@ const tests = [
   }],
   ["A translation that is not approved is refused", async () => {
     let code = "none";
-    try { await loadHizb("english_rwwad", 1); } catch (e) { code = e.code; }
+    try { await loadHizb("not_a_translation", 1); } catch (e) { code = e.code; }
     equal(code, "not-approved", "error code");
     return "refused";
   }],

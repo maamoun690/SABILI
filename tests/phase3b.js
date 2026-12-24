@@ -2,7 +2,9 @@
 import { openReader } from "../js/quran/reader.js";
 import { loadHizb } from "../js/quran/api.js";
 
-const KEY = "french_rashid";
+import { currentTranslation } from "../js/quran/prefs.js";
+
+const key = () => currentTranslation(document.documentElement.lang); // what the reader will open
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -22,7 +24,7 @@ const open = async (n) => { openReader(n); await until(() => document.querySelec
 const close = async () => { history.back(); await until(() => !document.querySelector(".qr"), "closing"); };
 
 async function sameText(n) {
-  const data = await loadHizb(KEY, n), verses = data.parts.flatMap((p) => p.verses || []);
+  const data = await loadHizb(key(), n), verses = data.parts.flatMap((p) => p.verses || []);
   assert(data.complete, "some suras failed to load");
   await open(n);
   const shown = [...document.querySelectorAll(".qr-verse")];
@@ -43,8 +45,9 @@ const checks = [
     return total + " verses";
   }],
   ["Source, publisher, version and Hafs note are shown", async () => {
-    const { translation: t } = await loadHizb(KEY, 1);
-    root.lang = "en"; await open(1);
+    root.lang = "en";
+    const { translation: t } = await loadHizb(key(), 1);
+    await open(1);
     const text = document.querySelector(".qr-source").textContent;
     for (const x of ["QuranEnc.com", t.title, t.description, t.version, "Hafs numbering"]) assert(text.includes(x), "missing: " + x);
     await close();
@@ -54,7 +57,7 @@ const checks = [
     await open(60); await close();
     assert([...document.fonts].some((f) => f.family.includes("SABILI Quran") && f.status === "loaded"), "font not loaded");
     const unknown = new Set();
-    for (const n of [1, 5, 30, 60]) for (const p of (await loadHizb(KEY, n)).parts) for (const v of p.verses || []) for (const c of v.arabic) if (!KNOWN.has(c)) unknown.add("U+" + c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0"));
+    for (const n of [1, 5, 30, 60]) for (const p of (await loadHizb(key(), n)).parts) for (const v of p.verses || []) for (const c of v.arabic) if (!KNOWN.has(c)) unknown.add("U+" + c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0"));
     assert(!unknown.size, "untested characters: " + [...unknown].join(" "));
     return "hizbs 1, 5, 30 and 60";
   }],

@@ -12,13 +12,12 @@ const card = (title, children) => el("section", { class: "sources-card" }, [el("
 async function listTranslations(box, t) {
   box.replaceChildren(el("p", { class: "muted", text: t.loading }));
   try {
-    const { APPROVED, getTranslation } = await import("./quran/api.js");
-    const all = await Promise.all(Object.keys(APPROVED).map((key) => getTranslation(key)));
-    box.replaceChildren(...all.map((m) => el("div", { class: "sources-item" }, [
-      el("p", { lang: "en", dir: "ltr", style: "text-align:start" }, [el("strong", { text: m.title }), el("br"), m.description]),
-      el("p", {}, [t.version + " ", el("bdi", { dir: "ltr", text: m.version })]),
-      link(m.sourceUrl, t.open)
-    ])));
+    const { languages, missing } = await (await import("./quran/api.js")).catalog();
+    const item = (m) => el("p", { lang: "en", dir: "ltr", style: "text-align:left" }, [link(m.sourceUrl, m.title), el("br"), `${m.description} · v${m.version}`]);
+    box.replaceChildren(
+      ...languages.map((l) => el("div", { class: "sources-item" }, [el("h4", { lang: l.code, text: l.name }), ...l.items.map(item)])),
+      missing ? el("p", { class: "muted", text: t.unavailable }) : ""
+    );
   } catch (e) {
     console.error(e);
     box.replaceChildren(el("p", { class: "muted", text: t.unavailable }));

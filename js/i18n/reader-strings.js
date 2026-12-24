@@ -2,6 +2,9 @@
 const STRINGS = {
   ar: {
     hizb: (n) => `الحزب ${n}`, close: "إغلاق القراءة", settings: "إعدادات القراءة", done: "تم",
+    translation: "الترجمة", choose: "اختر الترجمة", back: "رجوع", loadingList: "جارٍ تحميل قائمة الترجمات…",
+    pickNote: "لغة الترجمة مستقلة عن لغة الواجهة. الأسماء والإصدارات كما ينشرها QuranEnc.com.",
+    someMissing: "بعض الترجمات غير ظاهرة لأن بياناتها لم تصل من QuranEnc.com. تحقق من الإنترنت.",
     showArabic: "إظهار النص العربي", arabicSize: "حجم النص العربي", textSize: "حجم الترجمة", smaller: "تصغير", larger: "تكبير",
     loading: "جارٍ تحميل الحزب…", loadingPart: (a, b) => `جارٍ التحميل: ${a} من ${b}`, retry: "إعادة المحاولة",
     footnotes: "الحواشي", resumed: (k) => `تابعت من الآية \u2066${k}\u2069`, fromStart: "من البداية",
@@ -31,17 +34,20 @@ const STRINGS = {
       title: "مصادر المحتوى", close: "إغلاق", loading: "جارٍ التحميل…", version: "الإصدار", open: "فتح الترجمة في QuranEnc.com",
       intro: "يعرض سبيلي ترجمات معاني القرآن كما نشرها أصحابها، دون أي تعديل، ومجاناً لكل المستخدمين.",
       quranTitle: "القرآن وترجمات معانيه", quranBy: "ترجمة معاني القرآن مقدَّمة من",
-      unavailable: "تعذّر جلب اسم الترجمة وإصدارها. تحقق من الإنترنت ثم أعد فتح هذه الصفحة.",
+      unavailable: "تعذّر جلب أسماء بعض الترجمات وإصداراتها. تحقق من الإنترنت ثم أعد فتح هذه الصفحة.",
       meanings: "الترجمة تنقل معاني القرآن، وليست هي القرآن نفسه.",
       arabic: "النص العربي من QuranEnc.com أيضاً، برواية حفص. البسملة في أول السورة عنوان يضيفه سبيلي كما في المصحف.",
       errors: "إن وجدت خطأ في ترجمة، فأبلغ QuranEnc.com عبر موقعه.",
       structureTitle: "حدود الأحزاب وأسماء السور", structure: "من بيانات Tanzil الوصفية للقرآن، برخصة المشاع الإبداعي (CC BY).",
-      fontTitle: "الخط القرآني", font: "نسخة معدّلة ومعاد تسميتها من خط Amiri Quran، برخصة SIL Open Font License.",
+      fontTitle: "الخطوط", font: "نسخة معدّلة ومعاد تسميتها من خط Amiri Quran، برخصة SIL Open Font License. ويُستعمل Noto Nastaliq Urdu وNoto Sans Bengali بالرخصة نفسها للأردية والبنغالية، دون تعديل.",
       licence: "نص الرخصة", independent: "سبيلي مشروع مستقل. استعمال هذا المحتوى بإذن أصحابه لا يعني أنهم يتبنّون سبيلي أو يعتمدونه."
     }
   },
   en: {
     hizb: (n) => `Hizb ${n}`, close: "Close reader", settings: "Reading settings", done: "Done",
+    translation: "Translation", choose: "Choose a translation", back: "Back", loadingList: "Loading the translations…",
+    pickNote: "The translation language is separate from the interface language. Names and versions are as published by QuranEnc.com.",
+    someMissing: "Some translations are not listed because their details did not arrive from QuranEnc.com. Check your connection.",
     showArabic: "Show Arabic text", arabicSize: "Arabic text size", textSize: "Translation size", smaller: "Smaller", larger: "Larger",
     loading: "Loading the hizb…", loadingPart: (a, b) => `Loading: ${a} of ${b}`, retry: "Try again",
     footnotes: "Footnotes", resumed: (k) => `Resumed at verse ${k}`, fromStart: "From the start",
@@ -71,12 +77,12 @@ const STRINGS = {
       title: "Content Sources", close: "Close", loading: "Loading…", version: "Version", open: "Open this translation on QuranEnc.com",
       intro: "SABILI shows Quran translations exactly as published, without changes, and free for every user.",
       quranTitle: "Quran and translations", quranBy: "Quran translations provided by",
-      unavailable: "The translation's name and version could not be loaded. Check your connection and open this page again.",
+      unavailable: "The names and versions of some translations could not be loaded. Check your connection and open this page again.",
       meanings: "A translation conveys the meanings of the Quran. It is not the Quran itself.",
       arabic: "The Arabic text also comes from QuranEnc.com, in the Hafs reading. The basmala above a sura is a heading added by SABILI, as in the Mushaf.",
       errors: "If you find an error in a translation, please tell QuranEnc.com through its website.",
       structureTitle: "Hizb boundaries and sura names", structure: "From the Tanzil Quran Metadata, under a Creative Commons Attribution licence (CC BY).",
-      fontTitle: "Quran font", font: "A modified and renamed copy of Amiri Quran, under the SIL Open Font License.",
+      fontTitle: "Fonts", font: "A modified and renamed copy of Amiri Quran, under the SIL Open Font License. Noto Nastaliq Urdu and Noto Sans Bengali are used unmodified, under the same licence, for Urdu and Bengali.",
       licence: "Licence text", independent: "SABILI is an independent project. Using this content with permission does not mean that its providers endorse SABILI."
     }
   }

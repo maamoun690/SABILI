@@ -1,5 +1,8 @@
 /* SABILI - hizb reader. Uses the colors defined in style.css. Every class starts with "qr". */
 @font-face{font-family:"SABILI Quran";src:url("../assets/fonts/sabili-quran.woff2") format("woff2");font-display:block}
+/* unmodified Noto fonts, downloaded only when a translation needs them */
+@font-face{font-family:"Noto Nastaliq Urdu";src:url("../assets/fonts/noto-nastaliq-urdu.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Noto Sans Bengali";src:url("../assets/fonts/noto-sans-bengali.woff2") format("woff2");font-display:swap}
 html.qr-open{overflow:hidden}
 
 .qr{width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:hidden}
@@ -33,6 +36,8 @@ html.qr-open{overflow:hidden}
 .qr-arabic{margin:4px 0 8px;overflow-wrap:break-word}
 .qr-text,.qr-notes p{font-family:Inter,Cairo,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:break-word}
 .qr-text{font-size:var(--qr-text);line-height:1.75}
+.qr-text:lang(ur),.qr-notes p:lang(ur){font-family:"Noto Nastaliq Urdu",serif;line-height:2.5}
+.qr-text:lang(bn),.qr-notes p:lang(bn){font-family:"Noto Sans Bengali",Inter,sans-serif;line-height:1.9}
 .qr.no-arabic .qr-arabic,.qr.no-arabic .qr-basmala{display:none}
 .qr.no-arabic .qr-num{margin-bottom:8px}
 .qr-notes{margin-top:8px}
@@ -74,6 +79,16 @@ html.qr-open{overflow:hidden}
 .qr-veil{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,14,10,.35)}
 .qr-sheet{width:min(560px,100%);display:grid;gap:4px;padding:16px 20px calc(18px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;border:1px solid var(--gold);border-bottom:0;background:var(--solid);animation:qr-up .22s ease-out}
 .qr-row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;font-weight:600}
+.qr-sheet-page{display:grid;gap:4px;min-width:0}
+.qr-choose{width:100%;padding:0;border:0;background:none;text-align:start}
+.qr-current{min-width:0;color:var(--gold-d);text-align:end;text-decoration:underline;text-underline-offset:4px;font-size:.92rem}
+.qr-picker{max-height:min(62vh,560px);overflow-y:auto;overscroll-behavior:contain;display:grid;gap:16px;padding:2px 2px 8px}
+.qr-picker section{display:grid;gap:8px}
+.qr-picker h3{font-size:1rem;color:var(--gold-d);line-height:1.8}
+.qr-option{min-height:56px;padding:10px 14px;border-radius:16px;border:1.5px solid var(--line);background:none;text-align:left}
+.qr-option span{display:grid;gap:2px}
+.qr-option small{color:var(--muted);line-height:1.5}
+.qr-option[aria-pressed="true"]{border-color:var(--gold);background:rgba(216,162,58,.15)}
 .qr-step{display:flex;align-items:center;gap:6px}
 .qr-step button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:none;font-size:1.4rem;line-height:1}
 .qr-step button[aria-disabled="true"]{opacity:.35}

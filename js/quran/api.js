@@ -12,8 +12,19 @@ const PARALLEL = 4;
 const CATALOG_DAY = 24 * 60 * 60 * 1000; // re-check versions daily when reading saved text
 const CATALOG_FRESH = 10 * 60 * 1000;    // must be this recent before downloading new text
 
-// Only translations listed here can be loaded. Add one after its attribution is verified.
-export const APPROVED = { french_rashid: "fr" };
+// Only translations listed here can be loaded. Each was checked against QuranEnc's official list, and
+// its name, publisher and version are read from QuranEnc again before it is shown.
+// The first key of a language is SABILI's technical default for it, not a judgment of quality.
+export const LANGUAGES = [
+  { code: "en", name: "English", keys: ["english_rwwad", "english_saheeh", "english_hilali_khan"] },
+  { code: "fr", name: "Français", keys: ["french_rashid", "french_montada"] },
+  { code: "de", name: "Deutsch", keys: ["german_bubenheim", "german_rwwad"] },
+  { code: "es", name: "Español", keys: ["spanish_garcia", "spanish_montada_eu", "spanish_montada_latin"] },
+  { code: "id", name: "Bahasa Indonesia", keys: ["indonesian_sabiq", "indonesian_affairs", "indonesian_complex"] },
+  { code: "ur", name: "اردو", keys: ["urdu_junagarhi"] },
+  { code: "bn", name: "বাংলা", keys: ["bengali_rwwad"] }
+];
+export const APPROVED = Object.fromEntries(LANGUAGES.flatMap((l) => l.keys.map((key) => [key, l.code])));
 
 export class QuranError extends Error {
   // code: "offline" | "not-found" | "server" | "invalid" | "not-approved"
@@ -66,22 +77,53 @@ function readMeta(list, key) {
 
 const metaRequests = new Map();
 
+// One request brings the details of every approved translation in that language.
+function fetchLanguage(code) {
+  if (!metaRequests.has(code)) {
+    metaRequests.set(code, (async () => {
+      const list = await request(`/translations/list/${code}?localization=en`), found = new Map();
+      for (const key of LANGUAGES.find((l) => l.code === code).keys) {
+        try {
+          const meta = readMeta(list, key);
+          await cache.set("meta|" + key, { meta, checkedAt: Date.now() });
+          found.set(key, { meta });
+        } catch (error) { found.set(key, { error }); }
+      }
+      return found;
+    })().finally(() => metaRequests.delete(code)));
+  }
+  return metaRequests.get(code);
+}
+
 export async function getTranslation(key, maxAge = CATALOG_DAY) {
   if (!Object.hasOwn(APPROVED, key)) throw new QuranError("not-approved", "Translation not enabled in SABILI: " + key);
-  const id = "meta|" + key;
-  const saved = await cache.get(id);
+  const saved = await cache.get("meta|" + key);
   if (saved && Date.now() - saved.checkedAt < maxAge) return saved.meta;
-  if (!metaRequests.has(key)) {
-    metaRequests.set(key, (async () => {
-      const meta = readMeta(await request(`/translations/list/${APPROVED[key]}?localization=en`), key);
-      await cache.set(id, { meta, checkedAt: Date.now() });
-      return meta;
-    })().finally(() => metaRequests.delete(key)));
-  }
-  return metaRequests.get(key);
+  const { meta, error } = (await fetchLanguage(APPROVED[key])).get(key);
+  if (error) throw error;
+  return meta;
 }
 
 const savedTranslation = async (key) => ((await cache.get("meta|" + key)) || {}).meta;
+
+// Every approved translation whose details are known, by language. Offline: those seen before on this device.
+// -> { languages:[{ code, name, items:[meta] }], missing: number }
+export async function catalog() {
+  let missing = 0, down = false; // after one failed connection, use what is saved instead of waiting again
+  const languages = await inParallel(LANGUAGES, async ({ code, name, keys }) => {
+    const items = [];
+    for (const key of keys) {
+      let meta = null;
+      try { meta = down ? await savedTranslation(key) : await getTranslation(key); }
+      catch (e) {
+        if (e.code === "offline" || e.code === "server") { down = true; meta = await savedTranslation(key); }
+      }
+      if (meta) items.push(meta); else missing++;
+    }
+    return { code, name, items };
+  });
+  return { languages: languages.filter((l) => l.items.length), missing };
+}
 
 // ---------- suras ----------
 const suraKey = (key, version, sura) => `sura|${key}|${version}|${sura}`;
