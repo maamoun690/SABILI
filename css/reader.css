@@ -42,6 +42,13 @@ html.qr-open{overflow:hidden}
 .qr-notes[open] summary::before{content:"−"}
 .qr-notes p{padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:calc(var(--qr-text) - 2px);line-height:1.7}
 
+/* mark as read */
+.qr-finish{display:grid;justify-items:center;gap:14px;margin-top:34px;padding:24px 20px;border-radius:20px;text-align:center;border:1px solid var(--gold);background:var(--card)}
+.qr-finish.is-done{border-color:#1d7a5a}
+.qr-finish.is-done p{font-weight:700}
+.qr-finish [aria-disabled="true"]{opacity:.5}
+.qr-plain{min-height:44px;padding:8px 22px;border:1.5px solid var(--line);border-radius:99px;background:none;font-weight:700}
+
 /* source */
 .qr-source{margin-top:34px;padding:20px;border-radius:20px;border:1px solid var(--line);background:var(--card);display:grid;gap:8px;font-size:.92rem;line-height:1.7}
 .qr-source-en{text-align:start}

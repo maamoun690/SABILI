@@ -16,7 +16,7 @@ const G = {
   ar: { notCfg: "Firebase غير مفعّل: راجع js/firebase-config.js", loginT: "أهلاً بعودتك", signupT: "أنشئ حسابك", logout: "تسجيل الخروج", myGroups: "مجموعاتي",
     lockT: "المجموعات للأعضاء", lockP: "سجّل دخولك لإنشاء مجموعة أو الانضمام إلى مجموعة أصدقائك.", createT: "إنشاء مجموعة", gname: "اسم المجموعة", create: "إنشاء المجموعة",
     or: "أو", joinT: "الانضمام برمز", join: "انضمام", none: "لا توجد مجموعة بعد. أنشئ واحدة أو انضم برمز الدعوة.", wait: "في انتظار اكتمال الأعضاء", ready: "اكتمل العدد، يمكنك بدء الختمة",
-    start: "ابدأ الختمة", members: "أعضاء", code: "الرمز", copyInv: "نسخ رابط الدعوة", done: "أنجزتم", hizb: "الأحزاب", prev: "السابق", next: "التالي", you: "أنت",
+    start: "ابدأ الختمة", members: "أعضاء", code: "الرمز", copyInv: "نسخ رابط الدعوة", done: "أنجزتم", hizb: "الأحزاب", prev: "السابق", next: "التالي", you: "أنت", read: "قراءة", readErr: "تعذّر فتح صفحة القراءة. متابعة الختمة تعمل كالمعتاد.",
     plan: (n, k, p) => `الخطة: ${S.T("ppl")(n)} — ${S.T("hz")(k)} لكل شخص ${S.T("per")(p)}`,
     doneT: (d) => `أنجزتم ${d} من ${TOTAL} حزباً`, rng: (a, b) => (a === b ? `الحزب ${a}` : `الأحزاب من ${a} إلى ${b}`), period: (p) => (p === "day" ? "اليوم" : "الأسبوع"), created: "تم إنشاء المجموعة ✓", joined: "تم الانضمام ✓",
     errs: { "auth/email-already-in-use": "البريد مستخدم من قبل", "auth/invalid-credential": "البريد أو كلمة المرور غير صحيحة", "auth/invalid-email": "بريد غير صالح", "auth/weak-password": "كلمة المرور ضعيفة", "auth/operation-not-allowed": "فعّل Email/Password في Firebase", "permission-denied": "قواعد Firestore ترفض العملية، انشر القواعد الجديدة", "auth/network-request-failed": "تحقق من الاتصال بالإنترنت" },
@@ -24,7 +24,7 @@ const G = {
   en: { notCfg: "Firebase is not configured: check js/firebase-config.js", loginT: "Welcome back", signupT: "Create your account", logout: "Log out", myGroups: "My groups",
     lockT: "Groups are for members", lockP: "Log in to create a group or join your friends' group.", createT: "Create a group", gname: "Group name", create: "Create group",
     or: "or", joinT: "Join with a code", join: "Join", none: "No group yet. Create one or join with an invite code.", wait: "Waiting for all members", ready: "Group is full, you can start the khatma",
-    start: "Start the khatma", members: "members", code: "Code", copyInv: "Copy invite link", done: "Done", hizb: "Hizb", prev: "Previous", next: "Next", you: "You",
+    start: "Start the khatma", members: "members", code: "Code", copyInv: "Copy invite link", done: "Done", hizb: "Hizb", prev: "Previous", next: "Next", you: "You", read: "Read", readErr: "The reader could not open. Your khatma tracking still works.",
     plan: (n, k, p) => `Plan: ${S.T("ppl")(n)}, ${S.T("hz")(k)} each ${S.T("per")(p)}`,
     doneT: (d) => `Done ${d} of ${TOTAL} hizb`, rng: (a, b) => (a === b ? `Hizb ${a}` : `Hizb ${a}–${b}`), period: (p) => (p === "day" ? "Day" : "Week"), created: "Group created ✓", joined: "Joined ✓",
     errs: { "auth/email-already-in-use": "Email already in use", "auth/invalid-credential": "Wrong email or password", "auth/invalid-email": "Invalid email", "auth/weak-password": "Weak password", "auth/operation-not-allowed": "Enable Email/Password in Firebase", "permission-denied": "Firestore rules denied this - publish the new rules", "auth/network-request-failed": "Check your internet connection" },
@@ -106,7 +106,7 @@ function renderMain() {
     const s0 = (vp - 1) * rate + i * k + 1;
     const list = started ? Array.from({ length: k }, (_, j) => s0 + j).filter((h) => h <= TOTAL) : [];
     const mine = uid === user.uid, nm = (g.names && g.names[uid]) || "—";
-    const hz = list.map((h) => `<button class="hizb-chip${done["h" + h] ? " done" : ""}" data-act="tick" data-h="${h}" ${mine ? "" : "disabled"}>${h}</button>`).join("");
+    const hz = list.map((h) => `<span style="display:inline-flex;align-items:center;gap:4px;margin-inline-end:8px"><button class="hizb-chip${done["h" + h] ? " done" : ""}" data-act="tick" data-h="${h}" ${mine ? "" : "disabled"}>${h}</button><button class="btn btn-ghost sm" style="min-height:44px" data-act="read" data-h="${h}" aria-label="${L.read}: ${L.rng(h, h)}">${L.read}</button></span>`).join("");
     return `<div class="member-card${mine ? " mine" : ""}"><div class="member-top"><span class="av a${i % 4}">${esc((nm[0] || "؟").toUpperCase())}</span><div><b>${esc(nm)}${mine ? ` <small style="display:inline">(${L.you})</small>` : ""}${uid === g.owner ? " ★" : ""}</b><small>${list.length ? L.rng(list[0], list[list.length - 1]) : ""}</small></div></div>${hz ? `<div class="hizb-grid">${hz}</div>` : ""}</div>`;
   }).join("");
   box.innerHTML = `${chips}<div class="panel"><div class="g-head" style="margin-top:0"><div><h3>${esc(g.name)}</h3><p class="muted">${L.code}: <b><bdi dir="ltr">${g.code}</bdi></b></p></div><div><span class="tag">👥 <bdi dir="ltr">${g.members.length} / ${n}</bdi></span></div></div>
@@ -124,7 +124,39 @@ function watchGroups() {
     groups = snap.docs.map((d) => ({ code: d.id, ...d.data() })).sort((a, b) => a.name.localeCompare(b.name));
     if (!groups.find((x) => x.code === cur)) { cur = groups[0] ? groups[0].code : null; viewP = null; }
     renderMain();
+    document.dispatchEvent(new CustomEvent("sabili:groups-changed"));
   }, (e) => S.toast(errText(e), true));
+}
+
+// ---------- reader (loaded only when someone taps Read, so tracking never depends on it) ----------
+// Same split as the member cards: the member whose hizb this is.
+function ownerOf(g, h) {
+  const rate = Math.min(TOTAL, g.capacity * g.perPeriod);
+  return g.members[Math.floor(((h - 1) % rate) / g.perPeriod)];
+}
+
+async function openHizb(h) {
+  const code = cur, uid = user.uid;
+  const group = () => (user && user.uid === uid ? groups.find((x) => x.code === code) : null);
+  const g = group(); if (!g) return;
+  const owner = ownerOf(g, h);
+  let reader;
+  try { reader = await import("./quran/reader.js"); } catch (x) { console.error(x); S.toast(t().readErr, true); return; }
+  const tracking = {
+    mine: owner === uid,
+    ownerName: (g.names && g.names[owner]) || "—",
+    // null: the group is no longer available (logged out, for example)
+    isDone: () => { const now = group(); return now ? !!(now.done && now.done["h" + h]) : null; },
+    // Called only when the member taps the button in the reader.
+    setDone: async (value) => {
+      if (owner !== uid || !group()) throw new Error("not allowed");
+      const { doc, updateDoc, deleteField } = fb.F;
+      await updateDoc(doc(fb.db, "groups", code), { [`done.h${h}`]: value ? uid : deleteField() });
+    },
+    errorText: errText
+  };
+  const onClose = () => { const b = document.querySelector(`#gMain [data-act="read"][data-h="${h}"]`); if (b) b.focus({ preventScroll: true }); };
+  try { await reader.openReader(h, { tracking, onClose }); } catch (x) { console.error(x); S.toast(t().readErr, true); }
 }
 
 // ---------- actions ----------
@@ -160,6 +192,8 @@ document.addEventListener("click", async (e) => {
       cur = code; viewP = null; pendingJoin = ""; $("gCode").value = ""; S.toast(L.joined);
     } else if (a === "start") {
       await fb.F.updateDoc(fb.F.doc(fb.db, "groups", cur), { started: true, startDate: Date.now() });
+    } else if (a === "read") {
+      await openHizb(+b.dataset.h);
     } else if (a === "tick") {
       const h = +b.dataset.h, { doc, updateDoc, deleteField } = fb.F, g = groups.find((x) => x.code === cur);
       await updateDoc(doc(fb.db, "groups", cur), { [`done.h${h}`]: g.done && g.done["h" + h] ? deleteField() : user.uid });

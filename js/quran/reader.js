@@ -1,9 +1,11 @@
 // SABILI - full-screen hizb reader.
-// It only reads: no Firebase, no group data, and nothing here marks a hizb as completed.
+// Reading never marks a hizb as completed. When a group opens the reader it can pass "tracking";
+// tracking.setDone() is called in one place only: the member's own tap on the button (see completion.js).
 import { getHizb } from "./hizb.js";
 import { loadHizb } from "./api.js";
 import { el } from "./dom.js";
 import { attribution } from "./sources.js";
+import { completionPanel } from "./completion.js";
 import { getPrefs, setPref, getPlace, setPlace, LIMITS } from "./prefs.js";
 import { readerLang, readerStrings } from "../i18n/reader-strings.js";
 
@@ -38,10 +40,10 @@ const TUNE = '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r
 const suraName = (names, sura, lang) => (names[sura - 1] ? names[sura - 1][lang === "ar" ? 0 : 1] : String(sura));
 
 // ---------- open and close ----------
-export async function openReader(hizb) {
+export async function openReader(hizb, { tracking = null, onClose = null } = {}) {
   if (view) return;
   const lang = readerLang(), t = readerStrings(lang);
-  const v = (view = { hizb, lang, t, names: [], closed: false, returnTo: document.activeElement, place: null });
+  const v = (view = { hizb, lang, t, names: [], closed: false, returnTo: document.activeElement, tracking, onClose, panel: null });
   let info;
   try { [info, v.names] = await Promise.all([getHizb(hizb), loadNames(), loadCss()]); }
   catch (e) { view = null; throw e; }
@@ -98,7 +100,9 @@ function finishClose() {
   document.documentElement.classList.remove("qr-open");
   if (v.dialog.open) v.dialog.close();
   v.dialog.remove();
+  if (v.panel) v.panel.stop();
   if (v.returnTo && v.returnTo.isConnected) v.returnTo.focus({ preventScroll: true });
+  else if (v.onClose) v.onClose(); // the group list was redrawn while reading
 }
 
 // ---------- content ----------
@@ -134,6 +138,9 @@ async function load(v) {
   const page = el("div", { class: "qr-page" });
   if (data.outdated) page.append(el("p", { class: "qr-note", text: t.outdated(data.translation.version) }));
   for (const part of data.parts) page.append(suraSection(v, part, data.translation));
+  if (v.panel) v.panel.stop();
+  v.panel = v.tracking && data.complete ? completionPanel(v.tracking, t) : null;
+  if (v.panel) page.append(v.panel.node);
   page.append(attribution(data.translation, t));
   v.body.replaceChildren(page);
   const m = data.translation;
