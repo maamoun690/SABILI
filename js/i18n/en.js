@@ -33,6 +33,11 @@
     plan: (n, k, p) => `Plan: ${app.ppl(n)}, ${app.hz(k)} each ${app.per(p)}`,
     doneT: (d) => `Done ${d} of ${TOTAL} hizb`, rng: (a, b) => (a === b ? `Hizb ${a}` : `Hizb ${a}–${b}`), period: (p) => (p === "day" ? "Day" : "Week"), created: "Group created ✓", joined: "Joined ✓",
     errs: { "auth/email-already-in-use": "Email already in use", "auth/invalid-credential": "Wrong email or password", "auth/invalid-email": "Invalid email", "auth/weak-password": "Weak password", "auth/operation-not-allowed": "Enable Email/Password in Firebase", "permission-denied": "Firestore rules denied this - publish the new rules", "auth/network-request-failed": "Check your internet connection" },
+    firstL: "First hizb", splitL: "How hizbs are shared", splitAuto: "Automatic", splitFree: "Free: each member chooses", pickT: "Choose your hizbs", pickP: "Tap a number to take that hizb or read it.", free: "Free", mineT: "Yours", take: "Take this hizb", give: "Give it back", tooLate: "Another member has just taken this hizb", colon: ":",
+    by: (n) => `Taken by \u2068${n}\u2069`, took: (c) => `Hizbs taken: ${c}`,
+    splitOwner: "By the group creator", shareT: "Sharing the hizbs", shareP: "The group creator shares the hizbs. Tap a number to read that hizb.", ownP: "Choose a member, then tap their hizbs. Remember to save.", save: "Save the sharing", rest: "Share the rest equally", undoAll: "Undo changes", saved: "Sharing saved ✓", unset: "Not given yet", later: "The hizbs are shared after the khatma starts.",
+    oldGroup: "This group was made with an old version of SABILI and cannot be started. Create a new group.",
+    to: (n) => `Given to \u2068${n}\u2069`, given: (c) => `Hizbs: ${c}`, left: (c) => `Hizbs not given yet: ${c}`,
     nf: "Code not found", st: "The khatma already started", fu: "Group is full"
   };
 
@@ -52,6 +57,8 @@
     mark: "Mark as read", markHint: "Reading alone does not mark this hizb. Tap the button when you have finished it.",
     marked: "✓ This hizb is marked as read", undoMark: "Undo", saving: "Saving…",
     slowSave: "Not confirmed yet. Check your connection and keep SABILI open.",
+    notShared: "This hizb has not been given to anyone yet. The group creator shares the hizbs.",
+    freeHizb: "Nobody has taken this hizb yet. Take it in your group to be able to mark it as read.",
     notYours: (name) => `This hizb is assigned to \u2068${name}\u2069. You can read it, but only they can mark it.`,
     suraFailed: "This sura could not be loaded.",
     errors: {

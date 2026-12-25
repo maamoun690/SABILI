@@ -36,6 +36,11 @@
     plan: (n, k, p) => `Plan: ${app.ppl(n)}, ${hz(k)} por persona ${p === "day" ? "al día" : "a la semana"}`,
     doneT: (d) => `${d} de ${TOTAL} hizbs completados`, rng: (a, b) => (a === b ? `Hizb ${a}` : `Hizbs ${a} a ${b}`), period: (p) => (p === "day" ? "Día" : "Semana"), created: "Grupo creado ✓", joined: "Te has unido al grupo ✓",
     errs: { "auth/email-already-in-use": "Ese correo electrónico ya está en uso", "auth/invalid-credential": "Correo electrónico o contraseña incorrectos", "auth/invalid-email": "Correo electrónico no válido", "auth/weak-password": "La contraseña es demasiado débil", "auth/operation-not-allowed": "Activa Email/Password en Firebase", "permission-denied": "Las reglas de Firestore rechazan la operación: publica las reglas nuevas", "auth/network-request-failed": "Revisa tu conexión a Internet" },
+    firstL: "Primer hizb", splitL: "Reparto de los hizbs", splitAuto: "Automático", splitFree: "Libre: cada miembro elige", pickT: "Elige tus hizbs", pickP: "Toca un número para tomar ese hizb o leerlo.", free: "Libre", mineT: "Tuyo", take: "Tomar este hizb", give: "Dejar este hizb", tooLate: "Otro miembro acaba de tomar este hizb", colon: ":",
+    by: (n) => `Tomado por \u2068${n}\u2069`, took: (c) => `Hizbs tomados: ${c}`,
+    splitOwner: "Por el creador del grupo", shareT: "Reparto de los hizbs", shareP: "El creador del grupo reparte los hizbs. Toca un número para leer ese hizb.", ownP: "Elige un miembro y luego toca sus hizbs. No olvides guardar.", save: "Guardar el reparto", rest: "Repartir el resto por igual", undoAll: "Deshacer los cambios", saved: "Reparto guardado ✓", unset: "Sin asignar", later: "Los hizbs se reparten después de comenzar la khatma.",
+    oldGroup: "Este grupo se creó con una versión antigua de SABILI y ya no puede comenzar. Crea un grupo nuevo.",
+    to: (n) => `Asignado a \u2068${n}\u2069`, given: (c) => `Hizbs: ${c}`, left: (c) => `Hizbs sin asignar: ${c}`,
     nf: "Código no encontrado", st: "La khatma ya ha comenzado y no es posible unirse", fu: "El grupo está completo"
   };
 
@@ -55,6 +60,8 @@
     mark: "Marcar como leído", markHint: "Leer no basta para marcar este hizb. Pulsa el botón cuando lo hayas terminado.",
     marked: "✓ Este hizb está marcado como leído", undoMark: "Deshacer", saving: "Guardando…",
     slowSave: "Aún sin confirmar. Revisa tu conexión y mantén SABILI abierto.",
+    notShared: "Este hizb aún no está asignado. El creador del grupo reparte los hizbs.",
+    freeHizb: "Este hizb está libre. Tómalo en tu grupo para poder marcarlo como leído.",
     notYours: (name) => `Este hizb está asignado a \u2068${name}\u2069. Puedes leerlo, pero solo esa persona puede marcarlo.`,
     suraFailed: "No se pudo cargar esta sura.",
     errors: {

@@ -35,6 +35,11 @@
     plan: (n, k, p) => `Rencana: ${app.ppl(n)}, masing-masing ${hz(k)} ${app.per(p)}`,
     doneT: (d) => `${d} dari ${TOTAL} hizb selesai`, rng: (a, b) => (a === b ? `Hizb ${a}` : `Hizb ${a} sampai ${b}`), period: (p) => (p === "day" ? "Hari" : "Minggu"), created: "Grup dibuat ✓", joined: "Berhasil bergabung ✓",
     errs: { "auth/email-already-in-use": "Email sudah digunakan", "auth/invalid-credential": "Email atau kata sandi salah", "auth/invalid-email": "Email tidak valid", "auth/weak-password": "Kata sandi terlalu lemah", "auth/operation-not-allowed": "Aktifkan Email/Password di Firebase", "permission-denied": "Aturan Firestore menolak tindakan ini: terbitkan aturan baru", "auth/network-request-failed": "Periksa koneksi internet Anda" },
+    firstL: "Hizb pertama", splitL: "Pembagian hizb", splitAuto: "Otomatis", splitFree: "Bebas: setiap anggota memilih", pickT: "Pilih hizb Anda", pickP: "Ketuk angka untuk mengambil hizb itu atau membacanya.", free: "Tersedia", mineT: "Bagian Anda", take: "Ambil hizb ini", give: "Lepaskan hizb ini", tooLate: "Anggota lain baru saja mengambil hizb ini", colon: ":",
+    by: (n) => `Diambil oleh \u2068${n}\u2069`, took: (c) => `Hizb diambil: ${c}`,
+    splitOwner: "Oleh pembuat grup", shareT: "Pembagian hizb", shareP: "Pembuat grup membagi hizb. Ketuk angka untuk membaca hizb itu.", ownP: "Pilih anggota, lalu ketuk hizb bagiannya. Jangan lupa menyimpan.", save: "Simpan pembagian", rest: "Bagi sisanya secara merata", undoAll: "Batalkan perubahan", saved: "Pembagian disimpan ✓", unset: "Belum dibagikan", later: "Hizb dibagikan setelah khataman dimulai.",
+    oldGroup: "Grup ini dibuat dengan versi lama SABILI dan tidak dapat dimulai lagi. Buat grup baru.",
+    to: (n) => `Bagian \u2068${n}\u2069`, given: (c) => `Hizb: ${c}`, left: (c) => `Hizb belum dibagikan: ${c}`,
     nf: "Kode tidak ditemukan", st: "Khataman sudah dimulai, tidak bisa bergabung lagi", fu: "Grup sudah penuh"
   };
 
@@ -54,6 +59,8 @@
     mark: "Tandai sudah dibaca", markHint: "Membaca saja tidak menandai hizb ini. Ketuk tombol setelah Anda selesai membacanya.",
     marked: "✓ Hizb ini ditandai sudah dibaca", undoMark: "Urungkan", saving: "Menyimpan…",
     slowSave: "Belum terkonfirmasi. Periksa koneksi Anda dan biarkan SABILI tetap terbuka.",
+    notShared: "Hizb ini belum dibagikan. Pembuat gruplah yang membagi hizb.",
+    freeHizb: "Hizb ini belum diambil. Ambil di grup Anda agar dapat menandainya sudah dibaca.",
     notYours: (name) => `Hizb ini bagian \u2068${name}\u2069. Anda boleh membacanya, tetapi hanya dia yang dapat menandainya.`,
     suraFailed: "Surah ini tidak dapat dimuat.",
     errors: {

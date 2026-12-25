@@ -3,10 +3,10 @@ import { el } from "./dom.js";
 
 const SLOW_MS = 8000; // offline, Firestore keeps waiting instead of failing
 
-// tracking: { mine, ownerName, isDone() -> true | false | null, setDone(value) -> Promise, errorText(error) }
+// tracking: { mine, free, byCreator, ownerName, isDone() -> true | false | null, setDone(value) -> Promise, errorText(error) }
 export function completionPanel(tracking, t) {
   if (!tracking.mine) {
-    return { node: el("section", { class: "qr-finish" }, [el("p", { text: t.notYours(tracking.ownerName) })]), stop() {} };
+    return { node: el("section", { class: "qr-finish" }, [el("p", { text: tracking.free ? (tracking.byCreator ? t.notShared : t.freeHizb) : t.notYours(tracking.ownerName) })]), stop() {} };
   }
   let saving = false;
   const text = el("p", { role: "status" });

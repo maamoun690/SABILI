@@ -36,6 +36,11 @@
     plan: (n, k, p) => `Programme\u00a0: ${app.ppl(n)}, ${hz(k)} par personne et ${app.per(p)}`,
     doneT: (d) => `${hz(d)} sur ${TOTAL} terminé${d > 1 ? "s" : ""}`, rng: (a, b) => (a === b ? `Hizb ${a}` : `Hizbs ${a} à ${b}`), period: (p) => (p === "day" ? "Jour" : "Semaine"), created: "Groupe créé ✓", joined: "Vous avez rejoint le groupe ✓",
     errs: { "auth/email-already-in-use": "Cette adresse e-mail est déjà utilisée", "auth/invalid-credential": "Adresse e-mail ou mot de passe incorrect", "auth/invalid-email": "Adresse e-mail non valide", "auth/weak-password": "Mot de passe trop faible", "auth/operation-not-allowed": "Activez Email/Password dans Firebase", "permission-denied": "Les règles Firestore refusent l’opération\u00a0: publiez les nouvelles règles", "auth/network-request-failed": "Vérifiez votre connexion Internet" },
+    firstL: "Premier hizb", splitL: "Partage des hizbs", splitAuto: "Automatique", splitFree: "Libre : chacun choisit ses hizbs", pickT: "Choisissez vos hizbs", pickP: "Appuyez sur un numéro pour prendre ce hizb ou le lire.", free: "Libre", mineT: "À vous", take: "Prendre ce hizb", give: "Rendre ce hizb", tooLate: "Un autre membre vient de prendre ce hizb", colon: " :",
+    by: (n) => `Pris par \u2068${n}\u2069`, took: (c) => `Hizbs pris\u00a0: ${c}`,
+    splitOwner: "Par le créateur du groupe", shareT: "Répartition des hizbs", shareP: "Le créateur du groupe répartit les hizbs. Appuyez sur un numéro pour lire ce hizb.", ownP: "Choisissez un membre, puis appuyez sur ses hizbs. Pensez à enregistrer.", save: "Enregistrer la répartition", rest: "Répartir le reste également", undoAll: "Annuler les changements", saved: "Répartition enregistrée ✓", unset: "Pas encore attribué", later: "La répartition se fait après le début de la khatma.",
+    oldGroup: "Ce groupe a été créé avec une ancienne version de SABILI et ne peut plus commencer. Créez un nouveau groupe.",
+    to: (n) => `Attribué à \u2068${n}\u2069`, given: (c) => `Hizbs\u00a0: ${c}`, left: (c) => `Hizbs pas encore attribués\u00a0: ${c}`,
     nf: "Code introuvable", st: "La khatma a déjà commencé, il n’est plus possible de rejoindre ce groupe", fu: "Le groupe est complet"
   };
 
@@ -55,6 +60,8 @@
     mark: "Marquer comme lu", markHint: "La lecture seule ne marque pas ce hizb. Appuyez sur le bouton quand vous l’avez terminé.",
     marked: "✓ Ce hizb est marqué comme lu", undoMark: "Annuler", saving: "Enregistrement…",
     slowSave: "Pas encore confirmé. Vérifiez votre connexion et gardez SABILI ouvert.",
+    notShared: "Ce hizb n’est pas encore attribué. C’est le créateur du groupe qui répartit les hizbs.",
+    freeHizb: "Ce hizb est libre. Prenez-le dans votre groupe pour pouvoir le marquer comme lu.",
     notYours: (name) => `Ce hizb est attribué à \u2068${name}\u2069. Vous pouvez le lire, mais seule cette personne peut le marquer comme lu.`,
     suraFailed: "Cette sourate n’a pas pu être chargée.",
     errors: {

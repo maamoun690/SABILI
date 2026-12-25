@@ -35,6 +35,11 @@
     plan: (n, k, p) => `Plan: ${app.ppl(n)}, je ${hz(k)} ${app.per(p)}`,
     doneT: (d) => `${d} von ${TOTAL} Hizb gelesen`, rng: (a, b) => (a === b ? `Hizb ${a}` : `Hizb ${a} bis ${b}`), period: (p) => (p === "day" ? "Tag" : "Woche"), created: "Gruppe erstellt ✓", joined: "Du bist der Gruppe beigetreten ✓",
     errs: { "auth/email-already-in-use": "Diese E-Mail-Adresse wird bereits verwendet", "auth/invalid-credential": "E-Mail-Adresse oder Passwort ist falsch", "auth/invalid-email": "Ungültige E-Mail-Adresse", "auth/weak-password": "Das Passwort ist zu schwach", "auth/operation-not-allowed": "Aktiviere Email/Password in Firebase", "permission-denied": "Die Firestore-Regeln lehnen das ab: Veröffentliche die neuen Regeln", "auth/network-request-failed": "Prüfe deine Internetverbindung" },
+    firstL: "Erster Hizb", splitL: "Aufteilung der Hizbs", splitAuto: "Automatisch", splitFree: "Frei: Jeder wählt selbst", pickT: "Wähle deine Hizbs", pickP: "Tippe auf eine Zahl, um den Hizb zu übernehmen oder zu lesen.", free: "Frei", mineT: "Deiner", take: "Diesen Hizb übernehmen", give: "Wieder freigeben", tooLate: "Ein anderes Mitglied hat diesen Hizb gerade übernommen", colon: ":",
+    by: (n) => `Übernommen von \u2068${n}\u2069`, took: (c) => `Übernommene Hizbs: ${c}`,
+    splitOwner: "Durch den Gruppengründer", shareT: "Aufteilung der Hizbs", shareP: "Der Gruppengründer teilt die Hizbs auf. Tippe auf eine Zahl, um den Hizb zu lesen.", ownP: "Wähle ein Mitglied und tippe dann auf seine Hizbs. Vergiss nicht zu speichern.", save: "Aufteilung speichern", rest: "Rest gleichmäßig aufteilen", undoAll: "Änderungen verwerfen", saved: "Aufteilung gespeichert ✓", unset: "Noch nicht zugeteilt", later: "Die Hizbs werden nach dem Beginn der Khatma aufgeteilt.",
+    oldGroup: "Diese Gruppe wurde mit einer alten Version von SABILI erstellt und kann nicht mehr beginnen. Erstelle eine neue Gruppe.",
+    to: (n) => `Zugeteilt an \u2068${n}\u2069`, given: (c) => `Hizbs: ${c}`, left: (c) => `Noch nicht zugeteilte Hizbs: ${c}`,
     nf: "Code nicht gefunden", st: "Die Khatma hat bereits begonnen, ein Beitritt ist nicht mehr möglich", fu: "Die Gruppe ist voll"
   };
 
@@ -54,6 +59,8 @@
     mark: "Als gelesen markieren", markHint: "Das Lesen allein markiert diesen Hizb nicht. Tippe auf die Schaltfläche, wenn du fertig bist.",
     marked: "✓ Dieser Hizb ist als gelesen markiert", undoMark: "Rückgängig", saving: "Wird gespeichert…",
     slowSave: "Noch nicht bestätigt. Prüfe deine Verbindung und lass SABILI geöffnet.",
+    notShared: "Dieser Hizb ist noch nicht zugeteilt. Der Gruppengründer teilt die Hizbs auf.",
+    freeHizb: "Dieser Hizb ist frei. Übernimm ihn in deiner Gruppe, um ihn als gelesen markieren zu können.",
     notYours: (name) => `Dieser Hizb ist \u2068${name}\u2069 zugeteilt. Du kannst ihn lesen, aber nur diese Person kann ihn markieren.`,
     suraFailed: "Diese Sure konnte nicht geladen werden.",
     errors: {

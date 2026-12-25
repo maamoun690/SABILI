@@ -8,6 +8,7 @@ A web app for completing the Quran together: plan a khatma, share its 60 hizbs i
 
 - **Khatma calculator:** choose the number of people and hizbs per day or week, and see the end date.
 - **Groups of 2 to 30 people:** invitation link or code, one shared khatma, progress updated live.
+- **Your own order:** the khatma can start at any hizb, and the group creator decides how hizbs are shared: given to members one by one, shared automatically, or chosen freely by each member.
 - **Quran reader:** the 60 hizbs in Arabic (Hafs numbering) with a choice of translations. It reopens at the last verse read.
 - **Reading is not marking:** opening a hizb never marks it as read. Members press a button when they finish, and the app offers it only for their own hizbs.
 - **Hadith of the day:** one sahih or hasan hadith about the Quran, with its source, grade and explanation. The card can be hidden.
