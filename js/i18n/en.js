@@ -13,6 +13,7 @@
     doneLabel: "Hizb completed so far", reset: "Reset", share: "Share plan", makeGroup: "Create a group with this plan",
     resDur: "Khatma duration", resLeft: "Remaining", resRate: "Group reading", resEach: "Each person", progress: "Progress", optEyebrow: "Suggestions",
     gEyebrow: "Groups", gTitle: "A shared khatma, tracked live", gSub: "Log in, create a group with the calculator plan, and invite friends with one link.",
+    install: "Install the app", installStep1: "Tap the browser's Share button (it may be inside the ⋯ menu).", installStep2: "Choose “Add to Home Screen”.", installStep3: "Tap “Add”.", installNote: "You may need to log in again inside the app.", installed: "App installed ✓",
     footer: "Your companion on the path of goodness", login: "Log in", signup: "Sign up", authSub: "Keep your groups and follow progress from any device.",
     name: "Display name", email: "Email", pw: "Password (min 6 chars)", d1: "day", w1: "week",
     ringSub: "to finish the khatma", copied: "Copied ✓", shared: "Plan link copied ✓", finished: "Khatma complete 🎉",

@@ -13,6 +13,7 @@ A web app for completing the Quran together: plan a khatma, share its 60 hizbs i
 - **Reading is not marking:** opening a hizb never marks it as read. Members press a button when they finish, and the app offers it only for their own hizbs.
 - **Hadith of the day:** one sahih or hasan hadith about the Quran, with its source, grade and explanation. The card can be hidden.
 - **Interface languages:** Arabic, English and French. German, Spanish, Indonesian, Urdu and Bengali are drafts awaiting review; add `?drafts` to the address to see them.
+- **Installable:** it can be added to a phone or computer like an app.
 - Light and dark themes, made for phones first.
 
 ## Built with

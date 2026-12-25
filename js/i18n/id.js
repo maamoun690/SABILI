@@ -14,6 +14,7 @@
     doneLabel: "Hizb yang sudah selesai", reset: "Atur ulang", share: "Bagikan rencana", makeGroup: "Buat grup dengan rencana ini",
     resDur: "Lama khataman", resLeft: "Sisa waktu", resRate: "Bacaan grup", resEach: "Bagian tiap orang", progress: "Kemajuan", optEyebrow: "Saran",
     gEyebrow: "Grup", gTitle: "Khataman bersama, dipantau langsung", gSub: "Masuk, buat grup dengan rencana dari kalkulator, lalu undang teman dengan satu tautan.",
+    install: "Pasang aplikasi", installStep1: "Ketuk tombol Bagikan di browser (kadang ada di menu ⋯).", installStep2: "Pilih “Tambah ke Layar Utama”.", installStep3: "Ketuk “Tambah”.", installNote: "Anda mungkin perlu masuk lagi di dalam aplikasi.", installed: "Aplikasi terpasang ✓",
     footer: "Teman Anda di jalan kebaikan", login: "Masuk", signup: "Buat akun", authSub: "Simpan grup Anda dan ikuti kemajuan dari perangkat apa pun.",
     name: "Nama tampilan", email: "Email", pw: "Kata sandi (min. 6 karakter)", d1: "hari", w1: "minggu",
     ringSub: "untuk menyelesaikan khataman", copied: "Tautan disalin ✓", shared: "Tautan rencana disalin ✓", finished: "Khataman selesai 🎉",

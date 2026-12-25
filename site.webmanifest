@@ -2,9 +2,10 @@
   "name": "سبيلي | SABILI",
   "short_name": "SABILI",
   "description": "Khatma calculator, groups and Quran reader",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#0f3a30",
   "theme_color": "#0b2a22",
   "icons": [

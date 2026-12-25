@@ -10,6 +10,8 @@
   <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
+  <script>/* kept for js/install.js: the browser may send this before the scripts are ready */
+    addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); window.sabiliInstall = e; dispatchEvent(new Event("sabili:can-install")); });</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -44,6 +46,7 @@
         <div class="cta">
           <a class="btn btn-gold" href="#calc" data-k="ctaCalc"></a>
           <button class="btn btn-ghost" id="heroGroup" data-k="ctaGroup"></button>
+          <button class="btn btn-ghost" id="installBtn" data-k="install" hidden></button>
         </div>
         <div class="chips"><span data-k="chip1"></span><span data-k="chip2"></span><span data-k="chip3"></span></div>
       </div>
@@ -141,5 +144,6 @@
   <script type="module" src="js/sources-panel.js"></script>
   <script type="module" src="js/quran-section.js"></script>
   <script type="module" src="js/hadith/card.js"></script>
+  <script type="module" src="js/install.js"></script>
 </body>
 </html>

@@ -14,6 +14,7 @@
     doneLabel: "Bereits gelesene Hizb", reset: "Zurücksetzen", share: "Plan teilen", makeGroup: "Gruppe mit diesem Plan",
     resDur: "Dauer der Khatma", resLeft: "Verbleibend", resRate: "Lesung der Gruppe", resEach: "Anteil pro Person", progress: "Fortschritt", optEyebrow: "Vorschläge",
     gEyebrow: "Gruppen", gTitle: "Gemeinsame Khatma, live verfolgt", gSub: "Melde dich an, gründe eine Gruppe mit dem Plan aus dem Rechner und lade deine Freunde mit einem Link ein.",
+    install: "App installieren", installStep1: "Tippe im Browser auf „Teilen“ (manchmal im Menü ⋯).", installStep2: "Wähle „Zum Home-Bildschirm“.", installStep3: "Tippe auf „Hinzufügen“.", installNote: "Eventuell musst du dich in der App erneut anmelden.", installed: "App installiert ✓",
     footer: "Dein Begleiter auf dem Weg des Guten", login: "Anmelden", signup: "Konto erstellen", authSub: "Behalte deine Gruppen und den Fortschritt auf jedem Gerät im Blick.",
     name: "Anzeigename", email: "E-Mail-Adresse", pw: "Passwort (mind. 6 Zeichen)", d1: "Tag", w1: "Woche",
     ringSub: "bis zum Abschluss der Khatma", copied: "Link kopiert ✓", shared: "Link zum Plan kopiert ✓", finished: "Khatma abgeschlossen 🎉",

@@ -15,6 +15,7 @@
     doneLabel: "Hizbs ya completados", reset: "Restablecer", share: "Compartir el plan", makeGroup: "Crear un grupo con este plan",
     resDur: "Duración de la khatma", resLeft: "Tiempo restante", resRate: "Lectura del grupo", resEach: "Parte de cada persona", progress: "Progreso", optEyebrow: "Sugerencias",
     gEyebrow: "Grupos", gTitle: "Una khatma en grupo, seguida en directo", gSub: "Inicia sesión, crea un grupo con el plan de la calculadora e invita a tus amigos con un solo enlace.",
+    install: "Instalar la aplicación", installStep1: "Toca el botón Compartir del navegador (a veces está en el menú ⋯).", installStep2: "Elige «Añadir a pantalla de inicio».", installStep3: "Toca «Añadir».", installNote: "Es posible que tengas que iniciar sesión de nuevo en la aplicación.", installed: "Aplicación instalada ✓",
     footer: "Tu compañero en el camino del bien", login: "Iniciar sesión", signup: "Crear cuenta", authSub: "Conserva tus grupos y sigue el progreso desde cualquier dispositivo.",
     name: "Nombre visible", email: "Correo electrónico", pw: "Contraseña (mín. 6 caracteres)", d1: "día", w1: "semana",
     ringSub: "para completar la khatma", copied: "Enlace copiado ✓", shared: "Enlace del plan copiado ✓", finished: "Khatma completada 🎉",
