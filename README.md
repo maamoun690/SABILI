@@ -42,6 +42,7 @@ The web `apiKey` in that file is public by design. Never commit a service accoun
 
 | Path | Contents |
 | --- | --- |
+| `css/theme.css` | Look of the site, loaded after the other styles |
 | `js/app.js` | Calculator, language and theme |
 | `js/groups.js` | Accounts, groups and khatma tracking |
 | `js/quran/` | Quran reader, translations and saved copies |
