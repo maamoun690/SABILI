@@ -4,7 +4,7 @@ import { el } from "./quran/dom.js";
 import { getHizb, HIZB_COUNT } from "./quran/hizb.js";
 import { readerDir, readerLang, readerStrings } from "./i18n/reader-strings.js";
 
-const root = document.getElementById("quran"), nav = document.getElementById("quranNav");
+const root = document.getElementById("quran"), navs = document.querySelectorAll("[data-quran-nav]");
 const numbers = Array.from({ length: HIZB_COUNT }, (_, i) => i + 1);
 let starts = [], names = [], showAll = false;
 
@@ -37,8 +37,7 @@ function render() {
     el("div", { class: "section-head" }, [el("span", { class: "eyebrow", text: t.eyebrow }), el("h2", { text: t.title }), el("p", { class: "muted", text: t.sub })]),
     list, el("div", { class: "hizb-more" }, [more])
   );
-  nav.textContent = t.nav;
-  nav.hidden = false;
+  navs.forEach((nav) => { nav.textContent = t.nav; nav.hidden = false; });
 }
 
 window.SABILI.onLang(render);

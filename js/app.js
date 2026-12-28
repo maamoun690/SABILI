@@ -37,10 +37,14 @@
     document.querySelectorAll("#seg button").forEach((b) => b.classList.toggle("active", b.dataset.p === S.p));
 
     $("resDur").textContent = L.unit(per, S.p);
-    const months = totalDays >= 45 ? " · " + L.mo((totalDays / 30.4).toFixed(1).replace(/\.0$/, "")) : "";
-    $("resDurSub").textContent = `≈ ${L.unit(totalDays, "day")}${months}` + (lastLoad < rate ? ` · ${L.last(lastLoad)}` : "");
+    const months = totalDays >= 45 ? L.mo((totalDays / 30.4).toFixed(1).replace(/\.0$/, "")) : "";
+    $("resDurSub").textContent = [
+      rem ? L.fin(fmt(new Date(Date.now() + remDays * 864e5))) : "",
+      S.p === "week" ? `≈ ${L.unit(totalDays, "day")}` : "", // "30 days ≈ 30 days" says nothing
+      months, lastLoad < rate ? L.last(lastLoad) : ""
+    ].filter(Boolean).join(" · ");
     $("resLeft").textContent = rem === 0 ? L.finished : L.unit(remPer, S.p);
-    $("resLeftSub").textContent = rem === 0 ? "" : `${L.hz(rem)} · ${L.fin(fmt(new Date(Date.now() + remDays * 864e5)))}`;
+    $("resLeftSub").textContent = rem === 0 ? "" : L.hz(rem);
     $("resRate").textContent = L.hz(rate); $("resRateSub").textContent = `${L.per(S.p)} (${iso(S.n + " × " + S.k)})`;
     const lo = Math.floor(TOTAL / S.n), hi = Math.ceil(TOTAL / S.n);
     $("resEach").textContent = lo === hi ? L.hz(lo) : L.hzr(lo, hi); $("resEachSub").textContent = `${L.hz(S.k)} ${L.per(S.p)}`;
@@ -49,7 +53,8 @@
 
     document.querySelectorAll("#ticks .t").forEach((t, i) => t.setAttribute("class", "t" + (i < S.done ? " done" : i < S.done + rate ? " next" : "")));
     $("ringNum").textContent = L.unit(per, S.p); $("ringSub").textContent = L.ringSub;
-    $("planPill").innerHTML = `<span>👥 ${S.n}</span><span>${L.hzn(S.k)}/${S.p === "day" ? L.d1 : L.w1}</span><b>${L.unit(per, S.p)}</b>`;
+    $("ringKey").textContent = rem ? L.ringKey(Math.min(rate, rem), S.p) : ""; // explains the gold marks
+    $("planPill").innerHTML = `<span>${L.ppl(S.n)}</span><span>${L.hz(S.k)} ${L.per(S.p)}</span><b>${L.unit(per, S.p)}</b>`;
 
     $("optTitle").textContent = L.optTitle(S.n);
     const opt = (k, p) => `<button type="button" class="opt${k === S.k && p === S.p ? " active" : ""}" data-k2="${k}" data-p="${p}"><b>${L.hzn(k)}</b><small>${L.unit(Math.ceil(TOTAL / Math.min(TOTAL, S.n * k)), p)}</small></button>`;
@@ -91,6 +96,10 @@
   $("themeBtn").onclick = () => { const d = document.documentElement.dataset.theme !== "dark"; document.documentElement.dataset.theme = d ? "dark" : "light"; localStorage.setItem("sabili-theme", d ? "dark" : "light"); };
   const th = localStorage.getItem("sabili-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   document.documentElement.dataset.theme = th;
+  // small-screen menu: closes after a choice, a click elsewhere or Escape
+  const mob = $("mobMenu");
+  document.addEventListener("click", (e) => { if (mob.open && (!mob.contains(e.target) || e.target.closest("a"))) mob.open = false; });
+  mob.addEventListener("keydown", (e) => { if (e.key === "Escape" && mob.open) { mob.open = false; mob.querySelector("summary").focus(); } });
   $("year").textContent = new Date().getFullYear();
 
   const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: 0.08 });
